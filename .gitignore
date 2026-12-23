@@ -1,0 +1,15 @@
+node_modules/
+dist/
+scratch/
+generated_images/
+data/
+
+.env
+.env.*
+!.env.example
+*.db*
+*.sqlite*
+*.pem
+*.key
+*.log
+.DS_Store
