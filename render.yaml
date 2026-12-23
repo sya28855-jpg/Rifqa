@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: rifqa
+    runtime: node
+    plan: starter
+    buildCommand: |
+      set -e
+      if [ ! -f package.json ]; then cd rifqa; fi
+      npm ci --include=dev
+      npm run build
+    startCommand: |
+      set -e
+      if [ ! -f package.json ]; then cd rifqa; fi
+      exec node --permission --allow-fs-read=. --allow-fs-read=/var/data --allow-fs-write=./data --allow-fs-write=/var/data server.js
+    healthCheckPath: /api/me
+    disk:
+      name: rifqa-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: RIFQA_DB
+        value: /var/data/rifqa.db
+      - key: RIFQA_EDITOR_KEY
+        generateValue: true
