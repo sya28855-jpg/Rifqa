@@ -1,0 +1,307 @@
+.reader.home {
+  --wird-space: clamp(13px, 2vw, 24px);
+  --ribbon: #13564b;
+  --trim: #c7a360;
+  --label: #fff6dc;
+  --labelInk: #24453a;
+  --softGold: color-mix(in srgb, var(--trim) 68%, var(--warm));
+}
+[data-theme="cream"] .reader.home {
+  --ribbon: #664123;
+  --labelInk: #5d3818;
+}
+.dark .reader.home {
+  --label: var(--paper);
+  --labelInk: var(--text);
+  --ribbon: #183e35;
+  --trim: #c4a064;
+}
+[data-theme="slate"] .reader.home {
+  --ribbon: #2c444a;
+}
+[data-theme="black"] .reader.home {
+  --ribbon: #1b2722;
+}
+.home .readerHead {
+  padding: 18px var(--wird-space) 16px;
+  gap: 4px;
+}
+.home .readerHead .tools {
+  gap: 10px;
+}
+.home .readerHead .tools button {
+  border-radius: 10px;
+  min-width: 32px;
+  min-height: 35px;
+}
+.home .readerHead .tools button:hover {
+  background: var(--tint);
+}
+.home .readerHead .visibility {
+  padding-inline: 7px;
+}
+.home .readerHead .chip {
+  gap: 6px;
+}
+.home .paper {
+  margin-inline: var(--wird-space);
+  border: 1px solid var(--softGold);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--warm) 29%, transparent),
+      transparent 48%,
+      color-mix(in srgb, var(--warm) 20%, transparent)
+    ),
+    var(--paper);
+  box-shadow:
+    inset 0 0 0 4px var(--paper),
+    inset 0 0 0 5px var(--warm);
+  border-radius: 15px;
+  padding: 10px 10px 0;
+}
+.home .paper:before,
+.home .paper:after {
+  opacity: 0.65;
+  width: 66px;
+  height: 66px;
+  top: auto;
+  bottom: -1px;
+}
+.home .paper:before {
+  transform: scaleY(-1);
+}
+.home .paper:after {
+  transform: scale(-1);
+}
+.wirdRibbon {
+  background:
+    url(../assets/images/rf-wird-vine.svg) center center/auto 100% repeat-x,
+    var(--ribbon);
+  border: 1px solid var(--trim);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  height: 64px;
+  display: flex;
+  box-shadow: 0 2px 6px #76512214;
+}
+.wirdName {
+  isolation: isolate;
+  width: min(255px, 76%);
+  height: 100%;
+  color: var(--labelInk);
+  font:
+    700 27px/1.3 Amiri,
+    serif;
+  position: relative;
+}
+.wirdName svg:first-child {
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  stroke: var(--trim);
+  fill: var(--label);
+  position: absolute;
+  inset: 0;
+}
+.wirdName:not(:disabled):hover {
+  color: var(--labelInk);
+  filter: brightness(1.05);
+}
+.wirdName .lucide {
+  color: var(--gold);
+  margin-inline-end: -12px;
+}
+.home .script,
+.home .basmala {
+  padding: 12px 3% 0;
+  line-height: 2.16;
+}
+.home .basmala + .script {
+  padding-top: 2px;
+}
+.home .verse:hover,
+.home .verse.active {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.home .verse {
+  scroll-margin-block: 120px;
+}
+.wirdTail {
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 18px auto 13px;
+  display: flex;
+}
+.wirdTail img {
+  width: 24px;
+  height: 24px;
+}
+.wirdTail .orn {
+  width: min(18%, 90px);
+}
+.wirdProgress {
+  margin: 17px var(--wird-space) 0;
+}
+.wirdProgress .row {
+  color: var(--sub);
+  font-size: 13px;
+}
+.wirdProgress .row span {
+  align-items: center;
+  gap: 5px;
+  display: flex;
+}
+.wirdProgress b {
+  color: var(--accent);
+}
+.verseTrack {
+  scrollbar-width: thin;
+  scrollbar-color: var(--warm) transparent;
+  gap: 6px;
+  margin-top: 3px;
+  padding: 5px 0;
+  display: flex;
+  overflow-x: auto;
+}
+.verseTrack button {
+  height: 34px;
+  color: var(--sub);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 10px;
+  flex: 1 0 34px;
+  font:
+    600 16px Noto Naskh Arabic Variable,
+    serif;
+  position: relative;
+}
+.verseTrack button.done {
+  background: var(--tint);
+  color: var(--accent);
+}
+.verseTrack button.done:before {
+  content: "✓";
+  font: 12px sans-serif;
+  position: absolute;
+  top: 0;
+  right: 3px;
+}
+.verseTrack button:hover {
+  border-color: var(--accent);
+}
+.verseTrack button[aria-current="true"] {
+  color: #fff;
+  background: var(--strong);
+  border-color: var(--strong);
+}
+.verseTrack button:focus-visible {
+  outline-offset: -3px;
+}
+.home .player {
+  padding: 12px var(--wird-space) 16px;
+}
+.home .player .reciter {
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+.home .player .play {
+  box-shadow: 0 3px 9px color-mix(in srgb, var(--strong) 24%, transparent);
+}
+.home .readerActions {
+  margin-inline: var(--wird-space);
+}
+.home .readerActions .outline:not(.on) {
+  color: #fff;
+  background: var(--strong);
+}
+@media (width<=680px) {
+  .home .readerHead {
+    padding-block: 13px;
+  }
+  .home .readerHead .tools {
+    gap: 4px;
+  }
+  .home .readerHead .tools .visibility {
+    padding-inline: 4px;
+  }
+  .home .paper {
+    border-radius: 11px;
+    padding: 7px 7px 0;
+  }
+  .wirdRibbon {
+    height: 51px;
+  }
+  .wirdName {
+    width: min(218px, 76%);
+    font-size: 23px;
+  }
+  .home .script {
+    font-size: calc(var(--font) - 4px);
+    padding: 9px 6px 0;
+    line-height: 2.23;
+  }
+  .home .basmala {
+    font-size: 24px;
+  }
+  .wirdTail {
+    margin: 13px auto;
+  }
+  .wirdTail img {
+    width: 19px;
+    height: 19px;
+  }
+  .home .paper:before,
+  .home .paper:after {
+    width: 50px;
+    height: 50px;
+  }
+  .wirdProgress {
+    margin-top: 13px;
+  }
+  .verseTrack {
+    gap: 4px;
+  }
+  .home .player .reciter {
+    max-width: 100%;
+    padding: 5px 6px;
+    font-size: 12px;
+  }
+  .home .player {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+@media (width<=360px) {
+  .home {
+    --wird-space: 10px;
+  }
+  .home .readerHead .chip {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+  .wirdName {
+    font-size: 20px;
+  }
+  .home .player {
+    padding-inline: 9px;
+  }
+  .home .player .reciter {
+    font-size: 11px;
+  }
+}
+.wirdName span {
+  transform: translateY(3px);
+}
+@media (width<=360px) {
+  .reader.home {
+    --wird-space: 10px;
+  }
+}
+.pageStage .ink {
+  font-display: swap;
+}

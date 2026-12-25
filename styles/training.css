@@ -1,0 +1,791 @@
+dialog.trainingOptions {
+  width: min(94vw, 480px);
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  max-height: 92dvh;
+  overflow: hidden;
+}
+.trainingOptions .modal {
+  flex-direction: column;
+  gap: 12px;
+  max-height: 91dvh;
+  padding: 18px 20px 14px;
+  display: flex;
+}
+.trainingOptions h2 {
+  font-size: 21px;
+}
+.trainingOptions .startPoint {
+  color: var(--accent);
+  align-items: center;
+  gap: 6px;
+  margin-top: -7px;
+  font-size: 13px;
+  display: flex;
+}
+.recitalChoices {
+  overscroll-behavior: contain;
+  gap: 8px;
+  padding: 2px;
+  display: grid;
+  overflow: auto;
+}
+.recitalChoices button {
+  background: var(--paper);
+  color: var(--text);
+  border: 1px solid var(--line);
+  text-align: start;
+  border-radius: 17px;
+  grid-template-columns: 38px 1fr 18px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  font-size: 15px;
+  line-height: 1.55;
+  display: grid;
+}
+.recitalChoices button > span,
+.recitalChoices i {
+  color: var(--accent);
+  border-radius: 50%;
+  place-items: center;
+  display: grid;
+}
+.recitalChoices button > span {
+  background: var(--tint);
+  height: 38px;
+}
+.recitalChoices i {
+  border: 1px solid var(--muted);
+  height: 18px;
+}
+.recitalChoices small {
+  color: var(--sub);
+  margin-top: 3px;
+  font-size: 13px;
+  display: block;
+}
+.recitalChoices button[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.recitalChoices [aria-pressed="true"] i,
+.recitalChoices [aria-pressed="true"] > span {
+  background: var(--strong);
+  border-color: var(--strong);
+  color: #fff;
+}
+.trainingNote {
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.65;
+  display: block;
+}
+.trainingButtons {
+  gap: 7px;
+  display: grid;
+}
+.trainingButtons button {
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  display: flex;
+}
+.trainingButtons .primary,
+.trainingDock .primary {
+  background: var(--strong);
+  color: #fff;
+  border-radius: 15px;
+  min-height: 46px;
+}
+.trainingButtons .link {
+  font-size: 13px;
+}
+@media (width<=540px) {
+  dialog.trainingOptions {
+    border-radius: 24px 24px 0 0;
+    width: 100%;
+    max-width: 100%;
+    margin: auto auto 0;
+  }
+  .trainingOptions .modal {
+    padding: 14px 14px max(9px, env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+}
+@media (height<=530px) {
+  dialog.trainingOptions {
+    overflow: auto;
+  }
+  .trainingOptions .modal {
+    max-height: none;
+    display: block;
+  }
+  .trainingButtons {
+    margin-top: 10px;
+  }
+}
+.trainingDock {
+  padding: 8px 12px max(10px, env(safe-area-inset-bottom));
+  color: var(--text);
+}
+.trainingDock > * {
+  max-width: 740px;
+  margin: auto;
+}
+.trainingDock button {
+  background: var(--tint);
+  color: var(--accent);
+  border: 0;
+  border-radius: 13px;
+  align-items: center;
+  gap: 6px;
+  min-height: 39px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+}
+.trainingDock button svg {
+  width: 17px;
+  height: 17px;
+}
+.trainingDock .modeSwitch {
+  background: 0 0;
+  min-height: 32px;
+  padding: 0;
+}
+.trainingDock .primary {
+  color: #fff;
+  background: var(--strong);
+  min-height: 39px;
+}
+.trainingBar,
+.turnControls,
+.turnControls > div,
+.turnControls strong {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  display: flex;
+}
+.trainingBar {
+  font-size: 14px;
+}
+.trainingBar small {
+  color: var(--sub);
+}
+.trainingDock progress {
+  appearance: none;
+  background: var(--line);
+  width: 100%;
+  height: 4px;
+  accent-color: var(--accent);
+  border: 0;
+  border-radius: 10px;
+  margin: 5px auto 9px;
+  display: block;
+  overflow: hidden;
+}
+.trainingDock progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.trainingDock progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.turnControls strong {
+  color: var(--accent);
+  justify-content: start;
+  font-size: 14px;
+  font-weight: 600;
+}
+.turnControls > div {
+  margin-inline-start: auto;
+}
+.trainingDock[data-phase="review"] strong,
+.trainingDock[data-phase="cue"] strong {
+  color: var(--gold);
+}
+.reader .practiceSheet .glyphs.guided {
+  color: var(--letters);
+}
+.pageStage .guided .qcfWord {
+  position: relative;
+}
+.pageStage .guided .qcfWord[data-mask] {
+  visibility: hidden;
+}
+.pageStage .guided .qcfWord[data-mask]:after {
+  content: "";
+  visibility: visible;
+  background: color-mix(in srgb, var(--letters) 13%, transparent);
+  border-radius: 0.2em;
+  position: absolute;
+  inset: 26% 0;
+}
+.pageStage .guided [data-step="next"] {
+  box-shadow: inset 0 -0.07em var(--gold);
+  border-radius: 0.08em;
+}
+.pageStage .guided [data-step="next"][data-mask]:after {
+  background: color-mix(in srgb, var(--gold) 48%, transparent);
+}
+.pageStage .guided[data-active] [data-step="heard"] {
+  box-shadow: inset 0 -0.06em var(--accent);
+}
+.reader .practiceSheet .glyphs.guided bdo {
+  animation: none;
+}
+.reader .practiceSheet button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.trainingOptions .recitalChoices button:hover {
+  border-color: var(--accent);
+}
+.trainingOptions .recitalChoices button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.voiceEntry {
+  width: calc(100% - 2 * var(--wird-space, 18px));
+  margin: 0 var(--wird-space, 18px) 15px;
+  background: var(--tint);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+}
+.voiceEntry:hover {
+  background: var(--track);
+}
+.voiceEntry small {
+  color: var(--accent);
+  margin-inline-start: auto;
+}
+.voiceEntry svg {
+  width: 20px;
+  height: 20px;
+}
+.voiceEntry svg:last-child {
+  width: 17px;
+}
+dialog.voiceDialog {
+  overscroll-behavior: contain;
+  --review: #923c23;
+  --issueBg: #fff2e9;
+  width: min(94%, 510px);
+  max-height: 94dvh;
+}
+.dark dialog.voiceDialog {
+  --review: #ffc7a4;
+  --issueBg: #472e24;
+}
+.voiceDialog .modal {
+  padding: 20px;
+}
+.voiceDialog h2 {
+  font-size: 18px;
+}
+.voiceDialog .modal > .row {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.voiceBody {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  display: grid;
+}
+.voiceNav {
+  color: var(--accent);
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  display: flex;
+}
+.voiceNav button {
+  background: var(--tint);
+}
+.voiceCard {
+  background:
+    linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--tint) 74%, transparent),
+      var(--paper)
+    ),
+    url(../assets/images/rf-pattern.svg) center / 116px;
+  border: 1px solid color-mix(in srgb, var(--gold) 44%, var(--line));
+  border-radius: 16px;
+  justify-items: center;
+  gap: 10px;
+  padding: 14px;
+  display: grid;
+}
+.voiceMask {
+  justify-items: center;
+  gap: 9px;
+  width: 100%;
+  padding-top: 6px;
+  display: grid;
+}
+.voiceMask svg {
+  color: var(--accent);
+}
+.voiceDots {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  width: 94%;
+  margin-block: 4px;
+  display: flex;
+}
+.voiceDots i {
+  background: color-mix(in srgb, var(--accent) 19%, transparent);
+  border-radius: 8px;
+  width: 18px;
+  height: 5px;
+}
+.voiceDots [data-result="match"] {
+  background: var(--accent);
+}
+.voiceDots [data-result="different"],
+.voiceDots [data-result="missing"] {
+  background: var(--review);
+}
+.voiceVerse {
+  text-align: center;
+  width: 100%;
+  max-height: 26dvh;
+  padding: 3px 0 10px;
+  font:
+    26px/2.1 Amiri Quran,
+    serif;
+  overflow: auto;
+}
+.voiceVerse [data-result="match"] {
+  color: var(--accent);
+}
+.voiceVerse [data-result="missing"],
+.voiceVerse [data-result="different"] {
+  color: var(--review);
+  background: var(--issueBg);
+  border-bottom: 2px solid;
+  border-radius: 4px;
+}
+.voiceOptions {
+  gap: 6px;
+  display: grid;
+}
+.voiceOptions label,
+.voiceLive,
+.voicePrivacy,
+.voiceReview b,
+.voiceMatch {
+  align-items: center;
+  gap: 8px;
+  display: flex;
+}
+.voiceOptions label {
+  cursor: pointer;
+  font-weight: 600;
+}
+.voiceOptions input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--strong);
+  margin: 0;
+}
+.voiceBody small {
+  color: var(--sub);
+  line-height: 1.8;
+}
+.voiceReview,
+.voiceMatch {
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+}
+.voiceReview {
+  color: var(--review);
+  background: var(--issueBg);
+}
+.voiceReview svg,
+.voiceMatch svg {
+  vertical-align: middle;
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+.voiceReview ul {
+  max-height: 18dvh;
+  margin: 6px 0 0;
+  padding-inline-start: 22px;
+  line-height: 2;
+  overflow: auto;
+}
+.voiceMatch {
+  color: var(--accent);
+  background: var(--tint);
+}
+.voiceLive {
+  color: var(--review);
+  justify-content: center;
+}
+.voiceLive i {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 4px var(--issueBg);
+  background: #c54d39;
+  border-radius: 50%;
+}
+.voiceBody .voiceStop,
+.voiceBody .voiceStop:not(:disabled):hover {
+  color: #fff;
+  background: #a53f2a;
+}
+.voicePrivacy {
+  justify-content: center;
+  font-size: 12px;
+}
+.voicePrivacy svg {
+  color: var(--accent);
+  flex: none;
+}
+.voiceReplay {
+  font-size: 14px;
+}
+.voiceReplay audio {
+  width: 100%;
+  height: 44px;
+  display: block;
+}
+.voiceReplay svg {
+  width: 18px;
+}
+.voiceText {
+  color: var(--sub);
+  font-size: 14px;
+}
+.voiceText summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+@media (width<=480px) {
+  .voiceDialog .modal {
+    padding: 14px;
+  }
+  .voiceBody {
+    gap: 10px;
+  }
+  .voiceBody small {
+    font-size: 12px;
+  }
+  .voiceDialog h2 {
+    font-size: 16px;
+  }
+}
+.scopeChoice {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  gap: 5px;
+  margin-top: 12px;
+  padding: 4px;
+  display: flex;
+}
+.scopeChoice button {
+  border-radius: 11px;
+  flex: 1;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.scopeChoice [aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--card);
+  opacity: 1;
+  box-shadow: 0 2px 6px #14332614;
+}
+.voiceActions {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  display: grid;
+}
+dialog.voiceDialog.pageVoice {
+  --leaf: var(--paper);
+  --letters: var(--text);
+  --sage: var(--accent);
+  width: min(94%, 870px);
+}
+.pageScore {
+  align-self: start;
+  gap: 7px;
+  font-size: 14px;
+  display: grid;
+}
+.pageScore progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--accent);
+}
+.pageScore b {
+  color: var(--accent);
+}
+.voiceHint {
+  text-align: center;
+  background: var(--tint);
+  border-radius: 10px;
+  font:
+    25px/1.9 Amiri Quran,
+    serif;
+}
+.voiceDialog.pageVoice .pageStage.practiceSheet {
+  isolation: isolate;
+  cursor: default;
+  grid-row: auto;
+  height: min(73dvh, 650px);
+  margin: 0;
+}
+.voiceDialog .practiceSheet.pageStage:before,
+.voiceDialog .practiceSheet.pageStage:after {
+  display: none;
+}
+.voiceDialog .practiceSheet .folioScroll {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.reader .practiceSheet .glyphs[data-recited],
+.voiceDialog.pageVoice .practiceSheet .glyphs[data-recited] {
+  cursor: default;
+  box-shadow: none;
+  color: var(--text);
+  background: 0 0;
+  outline: none;
+  position: relative;
+}
+.practiceSheet .glyphs:not([data-recited="yes"]) bdo {
+  visibility: hidden;
+}
+.practiceSheet .glyphs:not([data-recited="yes"]):after {
+  content: "";
+  background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  border-radius: 1.1cqw;
+  position: absolute;
+  inset: 24% 0.45cqw;
+}
+.practiceSheet .glyphs[data-recited="current"]:after {
+  background: color-mix(in srgb, var(--gold) 33%, var(--paper));
+  box-shadow: inset 0 -0.5cqw var(--gold);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .practiceSheet [data-recited="yes"] bdo {
+    animation: 0.3s ease-out revealVerse;
+  }
+  @keyframes revealVerse {
+    0% {
+      opacity: 0.15;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (width>=761px) {
+  .pageVoice .voiceBody {
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 24px;
+    padding-top: 12px;
+  }
+  .voiceDialog.pageVoice .pageStage.practiceSheet {
+    grid-area: 1/1/4/2;
+  }
+  .pageVoice .voiceActions {
+    align-self: start;
+  }
+}
+@media (width<=760px) {
+  .pageVoice .voiceBody {
+    gap: 8px;
+  }
+  .pageVoice .scopeChoice {
+    margin-top: 6px;
+  }
+  .pageVoice .voiceActions {
+    gap: 7px;
+  }
+  .pageVoice .pageScore {
+    grid-row: 2;
+    gap: 3px;
+  }
+  .voiceDialog.pageVoice .pageStage.practiceSheet {
+    height: clamp(310px, 51dvh, 145vw);
+  }
+  .pageVoice .voiceActions:has(.voiceLive) {
+    z-index: 2;
+    background: var(--card);
+    padding-block: 5px 12px;
+    position: sticky;
+    bottom: -12px;
+  }
+  .pageVoice .voiceActions:has(.voiceLive) .voicePrivacy {
+    display: none;
+  }
+}
+.reciting .practiceSheet {
+  cursor: default;
+}
+.voiceDock {
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  --review: #923c23;
+  --issueBg: #fff2e9;
+  overscroll-behavior: contain;
+  grid-row: 3;
+  max-height: 40dvh;
+  overflow: auto;
+}
+.dark .voiceDock {
+  --review: #ffc7a4;
+  --issueBg: #472e24;
+}
+.voiceDock .voiceBody {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 6px 30px;
+  max-width: 940px;
+  margin: auto;
+  padding: 12px 18px;
+}
+.voiceDock .voiceActions {
+  grid-area: 1/2/5/3;
+  align-self: center;
+  gap: 6px;
+}
+.voiceDock .voiceOptions {
+  gap: 3px;
+}
+.voiceDock .voiceOptions small,
+.voiceDock .voicePrivacy,
+.voiceDock .pageScore small {
+  font-size: 12px;
+  line-height: 1.55;
+}
+.voiceDock .voiceOptions label,
+.voiceDock .pageScore {
+  font-size: 13px;
+}
+.voiceDock .scopeChoice,
+.voiceDock .voiceNav {
+  margin: 0;
+}
+.voiceDock .scopeChoice button {
+  min-height: 32px;
+  font-size: 13px;
+}
+.voiceDock .pageScore {
+  gap: 3px;
+}
+.voiceDock .voiceCard {
+  background: 0 0;
+  border: none;
+  gap: 3px;
+  padding: 0;
+}
+.voiceDock .voiceStart,
+.voiceDock .voiceStop {
+  min-height: 42px;
+  padding: 7px 14px;
+}
+.voiceDock .voiceVerse {
+  max-height: 100px;
+  font-size: 21px;
+  overflow: auto;
+}
+.voiceDock .voiceReview {
+  padding: 7px;
+  font-size: 13px;
+}
+.voiceDock .voiceLive {
+  font-size: 14px;
+}
+.voiceDock .voiceHint {
+  font-size: 22px;
+  line-height: 1.65;
+}
+.voiceDock .voiceNav {
+  font-size: 14px;
+}
+@media (width<=720px) {
+  .voiceDock .voiceBody {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px 14px;
+    display: flex;
+  }
+  .voiceDock .voiceActions {
+    gap: 5px;
+    width: 100%;
+  }
+  .voiceDock .scopeChoice {
+    padding: 2px;
+  }
+  .voiceDock .pageScore progress {
+    height: 6px;
+  }
+  .voiceDock .pageScore small,
+  .voiceDock .voiceOptions small,
+  .voiceDock .voicePrivacy {
+    font-size: 11px;
+  }
+  .voiceDock .pageScore .link {
+    font-size: 13px;
+  }
+  .voiceDock .voiceStop,
+  .voiceDock .voiceStart {
+    z-index: 1;
+    position: sticky;
+    bottom: 0;
+  }
+  .voiceDock .voiceOptions label {
+    font-size: 12px;
+  }
+}
+.voiceDock .pageScore {
+  width: 100%;
+}
+.dark .voiceDialog .tajInk .ink {
+  font-palette: var(--night-ink);
+}
+.voiceDock:has(.voiceLive) .voicePrivacy {
+  display: none;
+}
+.voiceDock .voiceBody:has(.voiceLive) {
+  min-height: min(40dvh, 175px);
+}
+@media (width<=720px) {
+  .voiceDock .voiceBody:has(.voiceLive) {
+    justify-content: space-between;
+    min-height: min(40dvh, 260px);
+  }
+  .voiceDock .voiceActions:has(.voiceLive) {
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 116px;
+    display: flex;
+  }
+  .voiceDock .voiceActions:has(.voiceLive) .voiceLive {
+    min-height: 30px;
+  }
+  .voiceDock .voiceActions:has(.voiceLive) .voiceReview {
+    padding: 4px 8px;
+  }
+}

@@ -1,0 +1,1103 @@
+.shortcuts {
+  gap: var(--gap);
+  margin-top: var(--gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: grid;
+}
+.quick {
+  --hue: #92580b;
+  --wash: #fff1d6;
+  --shine: #ffc850;
+  --rim: #e6bc75;
+  isolation: isolate;
+  text-align: right;
+  background: linear-gradient(
+    115deg,
+    var(--card),
+    color-mix(in srgb, var(--wash) 75%, var(--card))
+  );
+  border: 1px solid color-mix(in srgb, var(--rim) 42%, var(--card));
+  border-radius: 18px;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 15px 20px;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+.quick.mint {
+  --hue: #11634c;
+  --wash: #e0f3e8;
+  --shine: #55ba93;
+  --rim: #8fcbb7;
+}
+.quick.blue {
+  --hue: #355e88;
+  --wash: #e7f0fc;
+  --shine: #8db9ec;
+  --rim: #acc5e9;
+}
+.quick:hover,
+.roomLink:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px #1435260b;
+}
+.quick:before,
+.dailyBox:before,
+.hubBanner:before {
+  content: "";
+  z-index: -1;
+  opacity: 0.21;
+  background: url(../assets/images/rf-pattern.svg) 100% 40%/78px;
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(270deg, #000, #0000 45%);
+  mask-image: linear-gradient(270deg, #000, #0000 45%);
+}
+.quick > .lucide {
+  color: var(--hue);
+  margin-right: auto;
+}
+.quickArt {
+  background: linear-gradient(145deg, #fff8, var(--shine));
+  border: 1px solid var(--rim);
+  color: var(--hue);
+  border-radius: 19px;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  position: relative;
+  box-shadow:
+    inset 0 0 0 3px #ffffff7d,
+    0 3px 5px #2429150b;
+}
+.quickArt svg {
+  stroke-width: 1.9px;
+  fill: #fff5;
+  width: 28px;
+  height: 28px;
+}
+.quickArt i {
+  background: var(--hue);
+  clip-path: polygon(
+    50% 0,
+    65% 35%,
+    100% 50%,
+    65% 65%,
+    50% 100%,
+    35% 65%,
+    0 50%,
+    35% 35%
+  );
+  width: 11px;
+  height: 11px;
+  position: absolute;
+  top: 2px;
+  left: -6px;
+}
+.quickArt i + i {
+  inset: auto -4px 3px auto;
+  transform: scale(0.7);
+}
+.quickLabel b {
+  color: var(--hue);
+  font-size: 17px;
+  font-weight: 700;
+}
+.quickLabel small {
+  color: var(--sub);
+  margin-top: 1px;
+}
+.dark .quick {
+  background: var(--card);
+  border-color: var(--line);
+}
+.dark .quickLabel b,
+.dark .quick > .lucide {
+  color: var(--rim);
+}
+.dark .quickArt {
+  background: var(--wash);
+}
+.player .reciter {
+  cursor: pointer;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: 100%;
+  display: flex;
+  position: relative;
+}
+.player .reciter select {
+  opacity: 0;
+  cursor: pointer;
+  height: 100%;
+  margin: 0;
+  position: absolute;
+  inset: 0;
+}
+.reciter:focus-within {
+  outline: 2px solid var(--gold);
+  border-radius: 8px;
+}
+.reciter .lucide-chevron-down {
+  flex: none;
+  width: 15px;
+  display: block;
+}
+.readerDrawer .chooseVoice {
+  color: var(--text);
+  margin: 4px 12px 9px;
+}
+.grade {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.reader .grade {
+  margin: 0 10px 15px;
+}
+.grade small {
+  margin-left: 6px;
+}
+.level {
+  --tone: #a24d37;
+  --paint: #fcebe5;
+  background: var(--paint);
+  color: var(--tone);
+  border: 1px solid #0000;
+  border-radius: 10px;
+  min-height: 34px;
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.level.l1 {
+  --tone: #8a5b11;
+  --paint: #fff3d7;
+}
+.level.l2 {
+  --tone: #086445;
+  --paint: #e4f4eb;
+}
+.level[aria-pressed="true"],
+.level:not(:disabled):hover {
+  border-color: var(--tone);
+  color: var(--tone);
+  box-shadow: inset 0 0 0 1px var(--tone);
+}
+.grade .level[aria-pressed="true"] {
+  background: var(--tone);
+  color: #fff;
+}
+.levelTabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 19px 0 13px;
+  display: grid;
+}
+.levelTabs .level {
+  flex-direction: column;
+  gap: 0;
+  padding: 10px 0;
+}
+.levelTabs b {
+  font-size: 23px;
+}
+.gradeFilters .link {
+  color: var(--sub);
+}
+.gradeFilters [aria-pressed="true"] {
+  color: var(--accent);
+  text-underline-offset: 5px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.reviewStart {
+  width: 100%;
+  margin: 16px 0 7px;
+}
+.gradedVerse {
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+.gradedVerse .grade small {
+  display: none;
+}
+.recallText,
+.quizPrompt p,
+.option {
+  color: var(--text);
+  font-family:
+    Amiri Quran,
+    serif;
+  font-size: 23px;
+  line-height: 2.25;
+}
+.recallText {
+  background: var(--paper);
+  text-align: center;
+  border-radius: 14px;
+  padding: 12px 16px 24px;
+}
+.reviewRound .grade button {
+  flex: 1;
+}
+.social.hub {
+  gap: 22px;
+  max-width: none;
+}
+.hubBanner {
+  isolation: isolate;
+  color: #fff;
+  background:
+    linear-gradient(90deg, #0000 24%, #15493813 36%, #0e5949 63%),
+    url(../assets/images/rf-6.webp) 0 53%/64% no-repeat,
+    #0e5949;
+  border-radius: 22px;
+  padding: 28px 4.5%;
+  position: relative;
+  overflow: hidden;
+}
+.hubBanner h1 {
+  margin: 0;
+  font-size: 40px;
+}
+.hubBanner p {
+  color: #f7efd9;
+}
+.hubBanner:before {
+  opacity: 0.32;
+  background-size: 97px;
+}
+.hubTabs,
+.topicTabs {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  display: flex;
+}
+.hubTabs {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  align-self: center;
+  padding: 5px;
+}
+.hubTabs button,
+.topicTabs button {
+  color: var(--sub);
+  border-radius: 12px;
+  padding: 10px 24px;
+  font-weight: 600;
+}
+.hubTabs button[aria-pressed="true"],
+.topicTabs button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--strong);
+}
+.hubTabs svg {
+  width: 20px;
+  height: 20px;
+}
+.topicTabs {
+  margin-bottom: 18px;
+}
+.topicTabs button {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 7px 18px;
+  font-size: 14px;
+}
+.roomGrid,
+.quizGrid {
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1.9fr) minmax(305px, 1fr);
+  align-items: start;
+  display: grid;
+}
+.hub .stack {
+  gap: 16px;
+  min-width: 0;
+}
+.hub p {
+  overflow-wrap: anywhere;
+}
+.hub .avatar {
+  flex: none;
+}
+.hub .card {
+  min-width: 0;
+}
+.hub .actions button {
+  font-size: 14px;
+}
+.dailyBox,
+.friendBox,
+.inviteCard {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+.dailyBox {
+  color: #64420b;
+  background: #fffaed;
+  border: 1px solid #eddeba;
+}
+.dailyBox > svg {
+  color: #b47c23;
+  fill: #f6d383;
+  width: 40px;
+  height: 40px;
+  position: absolute;
+  top: 19px;
+  left: 7%;
+  transform: rotate(-10deg);
+}
+.dailyBox .primary {
+  background: #95611b;
+  min-height: 41px;
+  padding: 7px 18px;
+  font-size: 14px;
+}
+.dailyBox p,
+.friendBox p,
+.inviteCard p {
+  margin: 13px 0 15px;
+  font-size: 14px;
+}
+.dailyBox p {
+  color: #705c38;
+}
+.dark .dailyBox {
+  color: #f5d58c;
+  background: #382e1b;
+  border-color: #605032;
+}
+.dark .dailyBox p {
+  color: #ebdcbf;
+}
+.hub .composer textarea {
+  border-color: var(--line);
+  border-radius: 14px;
+  min-height: 72px;
+}
+.hub .reply textarea {
+  min-height: 40px;
+}
+.hub .message {
+  margin: 15px 0 18px;
+  font-size: 16px;
+}
+.hub .thread {
+  margin-right: 24px;
+}
+.hub .thread .message {
+  font-size: 15px;
+}
+.groupActions,
+.groupActions > .row,
+.roomTitle,
+.quizNext {
+  flex-wrap: wrap;
+}
+.groupActions button {
+  min-height: 42px;
+  padding: 7px 15px;
+  font-size: 14px;
+}
+.groupActions button svg {
+  width: 18px;
+}
+.joinIntro {
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 42px 16px;
+  display: flex;
+}
+.joinIntro p {
+  max-width: 440px;
+}
+.emblem {
+  background: var(--tint);
+  width: 54px;
+  height: 54px;
+  color: var(--accent);
+  border-radius: 17px;
+  flex: none;
+  place-items: center;
+  display: grid;
+}
+.rooms {
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 14px;
+  margin-top: 18px;
+  display: grid;
+}
+.roomLink {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  text-align: right;
+  border-radius: 17px;
+  padding: 17px;
+}
+.roomLink b,
+.rankLine b,
+.member b,
+.roomTitle h2 {
+  overflow-wrap: anywhere;
+}
+.roomTitle {
+  margin: 18px 0;
+}
+.roomTitle h2 {
+  display: block;
+}
+.roomQuiz {
+  background: var(--strong);
+  color: #fff;
+  border-radius: 14px;
+  justify-content: flex-start;
+  padding: 16px 20px;
+  font-weight: 600;
+}
+.roomQuiz:not(:disabled):hover {
+  color: #ffdf90;
+}
+.roomQuiz svg:first-child {
+  color: #f4d7a1;
+}
+.roomQuiz svg:last-child {
+  margin-right: auto;
+}
+.member,
+.rankLine {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+.members .danger {
+  color: #bc6358;
+  margin-top: 18px;
+}
+.codeBox {
+  gap: 4px;
+  margin-bottom: 13px;
+}
+.codeBox input {
+  text-align: center;
+  min-width: 0;
+  margin: 0;
+  padding: 11px 5px;
+  font: 600 15px monospace;
+}
+.codeBox .icon {
+  color: var(--accent);
+  background: var(--tint);
+}
+.scoreTag,
+.myBest {
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 10px;
+  padding: 5px 11px;
+  font-size: 13px;
+  display: block;
+}
+.myBest {
+  margin-top: 13px;
+}
+.quizCard h3,
+.results h3 {
+  margin: 20px 0 10px;
+  font-size: 16px;
+}
+.quizSteps {
+  gap: 6px;
+  margin: 18px 0;
+  display: flex;
+}
+.quizSteps i {
+  background: var(--line);
+  border-radius: 9px;
+  flex: 1;
+  height: 5px;
+}
+.quizSteps .hit {
+  background: #44a97e;
+}
+.quizSteps .miss {
+  background: #d48761;
+}
+.quizSteps .now {
+  background: var(--gold);
+}
+.quizPrompt {
+  background: var(--paper);
+  border: 1px solid var(--warm);
+  text-align: center;
+  border-radius: 16px;
+  padding: 16px 18px 26px;
+}
+.quizPrompt small {
+  color: var(--sub);
+}
+.option {
+  text-align: right;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  justify-content: flex-start;
+  gap: 13px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 7px 15px 15px;
+  font-size: 21px;
+  display: flex;
+}
+.option span {
+  background: var(--bg);
+  border-radius: 50%;
+  flex: none;
+  align-self: center;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: 7px;
+  font: 600 14px Noto Sans Arabic Variable;
+  display: grid;
+}
+.option:disabled {
+  opacity: 1;
+}
+.option:hover,
+.option.hit {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.option.miss {
+  background: #bd563815;
+  border-color: #c07057;
+}
+.option.hit span {
+  background: var(--strong);
+  color: #fff;
+}
+.option.miss span {
+  color: #fff;
+  background: #ac5139;
+}
+.quizNext {
+  gap: 10px;
+  margin-top: 17px;
+}
+.quizNext b {
+  font-size: 14px;
+}
+.quizNext .primary {
+  padding: 6px 16px;
+  font-size: 14px;
+}
+.results,
+.firstScore {
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 0;
+  display: flex;
+}
+.results h3 {
+  margin: 0 0 10px;
+}
+.results strong {
+  color: var(--accent);
+  font-size: 30px;
+}
+.results > svg,
+.firstScore svg {
+  color: var(--gold);
+}
+.reviewLink {
+  background: var(--tint);
+  width: 100%;
+  color: var(--accent);
+  border-radius: 10px;
+  justify-content: flex-start;
+  padding: 9px 14px;
+}
+.reviewLink svg:last-child {
+  margin-right: auto;
+}
+.publishScore {
+  margin-top: 12px;
+}
+.firstScore {
+  background: var(--paper);
+  border-radius: 15px;
+  margin: 20px 0;
+  padding: 25px;
+}
+.rankLine + small {
+  margin-top: 20px;
+}
+@media (width<=1000px) {
+  .quick {
+    gap: 10px;
+    padding: 14px 12px;
+  }
+  .quickArt {
+    border-radius: 13px;
+    width: 42px;
+    height: 42px;
+  }
+  .quickArt svg {
+    width: 23px;
+    height: 23px;
+  }
+  .quickLabel b {
+    font-size: 15px;
+  }
+  .quickLabel small {
+    font-size: 12px;
+  }
+  .quick > .lucide {
+    display: none;
+  }
+  .hubBanner {
+    padding: 20px 4%;
+  }
+  .hubBanner h1 {
+    font-size: 33px;
+  }
+}
+@media (width<=820px) {
+  .roomGrid,
+  .quizGrid {
+    grid-template-columns: 100%;
+  }
+  .feedGrid aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid;
+  }
+  .roomGrid:not(.feedGrid) aside {
+    grid-row: 1;
+  }
+  .hubBanner {
+    background-size: auto, 70%, auto;
+  }
+  .shortcuts {
+    gap: 10px;
+  }
+  .quick {
+    gap: 9px;
+    padding: 11px 8px;
+  }
+  .quickLabel small {
+    font-size: 11px;
+  }
+}
+@media (width<=680px) {
+  .quick {
+    text-align: center;
+    border-radius: 15px;
+    flex-direction: column;
+    gap: 7px;
+    padding: 13px 2px 9px;
+  }
+  .quickLabel b {
+    font-size: 14px;
+  }
+  .quickLabel small {
+    display: none;
+  }
+  .quickArt {
+    width: 40px;
+    height: 40px;
+  }
+  .hubBanner {
+    background:
+      linear-gradient(90deg, #0e594905 0%, #0e594968 28%, #0e5949 61%),
+      url(../assets/images/rf-6.webp) 40% / cover,
+      #0e5949;
+    border-radius: 17px;
+    padding: 16px 14px;
+  }
+  .hubBanner h1 {
+    font-size: 28px;
+  }
+  .hubBanner p {
+    width: 62%;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .social.hub {
+    gap: 15px;
+  }
+  .hubTabs {
+    gap: 2px;
+    width: 100%;
+  }
+  .hubTabs button,
+  .topicTabs button {
+    white-space: nowrap;
+    flex: 1;
+    gap: 5px;
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+  .hubTabs svg {
+    width: 17px;
+    height: 17px;
+  }
+  .topicTabs {
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .quizZone .topicTabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid;
+  }
+  .hub .thread {
+    margin-right: 5px;
+  }
+  .hub .composer .avatar {
+    width: 33px;
+    height: 33px;
+  }
+  .hub .stack {
+    gap: 12px;
+  }
+  .hub .card h2,
+  .mastery h2 {
+    font-size: 17px;
+  }
+  .hub .card .row {
+    gap: 8px;
+  }
+  .scoreTag {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .quizCard > .row:first-child {
+    flex-wrap: wrap;
+  }
+  .option {
+    gap: 8px;
+    padding: 5px 9px 12px;
+    font-size: 19px;
+  }
+  .quizPrompt p {
+    font-size: 21px;
+  }
+  .grade .level {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  .grade small {
+    margin: 0;
+  }
+  .grade {
+    gap: 4px;
+  }
+  .levelTabs {
+    gap: 6px;
+  }
+  .levelTabs .level {
+    font-size: 12px;
+  }
+  .gradedVerse {
+    gap: 4px;
+  }
+  .mastery .link,
+  .gradedVerse .link {
+    font-size: 13px;
+  }
+  .groupActions button {
+    gap: 4px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .feedGrid aside {
+    display: flex;
+  }
+  .readerPanel .player .reciter,
+  .player .reciter {
+    gap: 2px;
+    max-width: 90px;
+    font-size: 12px;
+  }
+  .reciter .lucide-headphones {
+    display: none;
+  }
+}
+@media (width<=390px) {
+  .hubTabs button {
+    gap: 3px;
+    font-size: 12px;
+  }
+  .quickLabel b {
+    font-size: 12px;
+  }
+  .quickArt {
+    width: 36px;
+    height: 36px;
+  }
+  .hubTabs svg {
+    width: 15px;
+    height: 15px;
+  }
+  .groupActions .row {
+    gap: 5px;
+  }
+  .groupActions button {
+    padding: 6px 8px;
+  }
+  .mastery > .row:first-child {
+    flex-wrap: wrap;
+  }
+}
+.quizCard {
+  scroll-margin-top: 12px;
+}
+@media (width<=680px) {
+  .quizZone .topicTabs button:last-child {
+    grid-column: 1/-1;
+  }
+}
+.roundHeading {
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+.roundHeading select {
+  background: var(--card);
+  border-color: var(--line);
+  width: auto;
+  max-width: 48%;
+  color: var(--accent);
+  margin: 0;
+  padding: 6px 12px;
+  font-weight: 600;
+}
+.modeChoices {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+  display: grid;
+}
+.modeChoices button {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  flex-direction: column;
+  gap: 9px;
+  padding: 17px 4px;
+  font-size: 14px;
+  font-weight: 620;
+  display: flex;
+}
+.modeChoices svg {
+  color: var(--accent);
+}
+.modeChoices .duelStart {
+  background: var(--paper);
+  border-color: var(--warm);
+}
+.modeChoices .duelStart svg {
+  color: var(--gold);
+}
+.modeChoices button:hover {
+  border-color: var(--accent);
+}
+.modeChoices button[aria-pressed="true"] {
+  background: var(--strong);
+  border-color: var(--strong);
+  color: #fff;
+}
+.modeChoices button[aria-pressed="true"] svg {
+  color: #fff;
+}
+.quizPrompt b {
+  margin-top: 8px;
+  display: block;
+}
+.option.numbered {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.option.numbered span {
+  color: #fff;
+  background: var(--strong);
+}
+.quizCard [role="alert"] {
+  margin-top: 12px;
+}
+.duelList {
+  margin-bottom: 18px;
+}
+.stack .duelList {
+  margin: 0;
+}
+.duelList > .row:first-child {
+  flex-wrap: wrap;
+}
+.duelLink {
+  text-align: start;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 0 0;
+}
+.duelLink b,
+.duelPlayer b,
+.duelOutcome b {
+  overflow-wrap: anywhere;
+}
+.duelLink small {
+  color: var(--sub);
+}
+.duelLink svg {
+  color: var(--accent);
+}
+.duelGrid {
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1.9fr) minmax(305px, 1fr);
+  align-items: start;
+  display: grid;
+}
+.duelBoard {
+  grid-area: 1/2;
+}
+.duelBoard > small,
+.countdown {
+  color: var(--sub);
+  margin-top: 6px;
+}
+.duelPlayers {
+  margin: 20px 0;
+}
+.duelPlayer {
+  margin: 16px 0;
+}
+.duelPlayer progress {
+  appearance: none;
+  background: var(--line);
+  border: 0;
+  border-radius: 10px;
+  width: 100%;
+  height: 7px;
+  margin-top: 8px;
+  display: block;
+  overflow: hidden;
+}
+.duelPlayer progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.duelPlayer progress::-webkit-progress-value {
+  background: var(--accent);
+  transition: width 0.4s;
+}
+.duelPlayer:last-child progress::-webkit-progress-value {
+  background: var(--gold);
+}
+.duelPlayer progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.countdown,
+.duelOutcome b {
+  align-items: center;
+  gap: 6px;
+  display: flex;
+}
+.duelBoard p {
+  margin: 12px 0;
+  font-size: 14px;
+}
+.duelOutcome {
+  gap: 14px;
+  display: grid;
+}
+.duelOutcome b {
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 12px;
+  justify-content: center;
+  padding: 12px;
+}
+.backToGames {
+  margin: 0 0 16px;
+}
+@media (width<=820px) {
+  .duelGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .duelBoard {
+    grid-column: 1;
+  }
+  .duelPlayers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 14px 0;
+    display: grid;
+  }
+  .duelPlayer {
+    margin: 0;
+    font-size: 13px;
+  }
+  .duelPlayer .avatar {
+    display: none;
+  }
+  .duelBoard p {
+    font-size: 13px;
+  }
+  .modeChoices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .modeChoices button {
+    gap: 5px;
+    padding: 12px 2px;
+    font-size: 13px;
+  }
+  .roundHeading h2 {
+    font-size: 16px;
+  }
+  .roundHeading select {
+    padding: 5px;
+    font-size: 13px;
+  }
+}
+@media (width<=400px) {
+  .modeChoices button {
+    font-size: 12px;
+  }
+  .modeChoices,
+  .roundHeading {
+    gap: 5px;
+  }
+  .roundHeading h2,
+  .duelLink {
+    font-size: 14px;
+  }
+  .duelLink .avatar {
+    display: none;
+  }
+  .duelPlayer b:last-child {
+    white-space: nowrap;
+  }
+}
+.practiceInfo p {
+  margin: 14px 0;
+}
+@media (width<=820px) {
+  .practiceInfo {
+    grid-row: 1;
+  }
+}

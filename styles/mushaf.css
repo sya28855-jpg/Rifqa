@@ -1,0 +1,525 @@
+.tajInk .ink {
+  font-palette: var(--day-ink);
+  -webkit-text-stroke: 0;
+}
+.night .tajInk .ink {
+  font-palette: var(--night-ink);
+}
+.pageStage .covered bdo {
+  visibility: hidden;
+}
+dialog.ruleGuide {
+  width: min(94%, 560px);
+  max-height: 90dvh;
+  overflow: auto;
+}
+.ruleGuide p,
+.ruleGuide dd {
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.85;
+}
+.ruleGuide dl > div {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.ruleGuide dt {
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  display: flex;
+}
+.ruleGuide dt:before {
+  content: "";
+  background: var(--swatch);
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+}
+.dark .ruleGuide dt:before {
+  background: var(--night-swatch);
+}
+.ruleGuide dd {
+  margin: 3px 29px 0 0;
+}
+.openBook.madinaCover {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  display: flex;
+}
+.madinaCover .coverTools {
+  flex-wrap: wrap;
+  gap: 8px;
+  display: flex;
+}
+.madinaCover .coverTools button {
+  color: #fff;
+  background: #ffffff12;
+  border: 1px solid #ffffff42;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.madinaCover .coverTools button:hover {
+  color: #fff;
+  background: #ffffff24;
+}
+.coverTools button svg {
+  width: 18px;
+}
+.coverTools i {
+  background: #032e28;
+  border-radius: 20px;
+  width: 34px;
+  height: 19px;
+  padding: 3px;
+  display: flex;
+}
+.coverTools i:before {
+  content: "";
+  background: #fff;
+  border-radius: 50%;
+  width: 13px;
+}
+.coverTools [aria-checked="true"] i {
+  background: #f2cd85;
+  justify-content: flex-end;
+}
+.coverTools [aria-checked="true"] i:before {
+  background: #134437;
+}
+@media (width<=760px) {
+  .openBook.madinaCover {
+    gap: 14px;
+    padding: 18px;
+  }
+  .madinaCover .coverTools,
+  .madinaCover .row {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .madinaCover .coverTools button {
+    flex: auto;
+    gap: 5px;
+    padding: 7px;
+    font-size: 12px;
+  }
+  .coverTools svg {
+    display: none;
+  }
+  .madinaCover .primary {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+}
+.passThrough {
+  display: contents;
+}
+.toMushaf {
+  margin: 0 auto 15px;
+  display: flex;
+}
+.openBook {
+  color: #fff;
+  background:
+    linear-gradient(105deg, #064736ed, #176653fa),
+    url(../assets/images/rf-pattern.svg) 0/100px;
+  border-radius: 18px;
+  margin: 20px 0;
+  padding: 24px 30px;
+}
+.openBook b {
+  font: 700 29px/1.4 Noto Naskh Arabic Variable;
+}
+.openBook small {
+  color: #fbf2d5;
+}
+.openBook .primary {
+  color: #144a38;
+  background: #fdf6dd;
+}
+.openBook .primary:hover {
+  color: #144a38;
+  background: #eece8a;
+}
+.openBook .pageJump {
+  color: #fff;
+  background: #ffffff14;
+  border-color: #fff4;
+}
+.reader.read {
+  box-shadow: none;
+  background: 0 0;
+  border: 0;
+  grid-template-rows: max-content 1fr;
+  grid-template-columns: minmax(0, 590px) minmax(300px, 1fr);
+  align-items: start;
+  gap: 18px 32px;
+  display: grid;
+}
+.readerPanel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  grid-area: 2/2;
+  position: sticky;
+  top: 110px;
+  box-shadow: 0 4px 20px #14352607;
+}
+.pageJump {
+  background: var(--tint);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.readerPanel .readerHead {
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 21px 20px 0;
+}
+.readerPanel .readerHead > .row:first-child {
+  display: contents;
+}
+.readerPanel .readerHead h2 {
+  font-size: 17px;
+}
+.readerPanel .chip {
+  order: 3;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+}
+.readerPanel .player {
+  grid-template-columns: 1fr auto;
+  row-gap: 18px;
+  padding: 18px 20px 22px;
+}
+.readerPanel .reciter {
+  font-size: 14px;
+}
+.readerPanel .transport {
+  grid-area: 2/1/3/-1;
+  justify-content: center;
+  gap: 24px;
+}
+.readerPanel .readerActions {
+  flex-direction: column;
+  gap: 11px;
+  margin: 0 20px;
+  padding: 19px 0;
+}
+.readerPanel .readerActions button {
+  width: 100%;
+}
+.folioScroll {
+  scrollbar-width: thin;
+  grid-area: 1/1/3/2;
+  padding: 2px 3px 6px;
+  overflow: auto;
+}
+.folio {
+  color: #241d14;
+  --rim: #ad8948;
+  --inkgreen: #13594b;
+  --sheet: #fffdf3;
+  background:
+    linear-gradient(270deg, #bb935429 0%, #0000 4% 97%, #b28b5117), #fffdf3;
+  border: 1px solid #dfcfad;
+  border-radius: 5px 8px 8px 5px;
+  box-shadow:
+    0 3px #e6dfc8,
+    0 4px #c6b99c;
+  container-type: inline-size;
+}
+.folioHead,
+.folioFoot {
+  height: 6.2cqw;
+  color: var(--inkgreen);
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4.6cqw;
+  font: 600 3.1cqw/1 Noto Naskh Arabic Variable;
+  display: flex;
+}
+.folioFoot {
+  justify-content: center;
+  gap: 1.4cqw;
+  font-size: 3.4cqw;
+}
+.folioFoot:before,
+.folioFoot:after {
+  content: "";
+  background: url(../assets/images/rf-medallion.svg) 50% / contain no-repeat;
+  width: 2.7cqw;
+  height: 2.7cqw;
+}
+.gilding {
+  border: 0.28cqw solid var(--inkgreen);
+  outline: 0.19cqw solid var(--rim);
+  outline-offset: 0.56cqw;
+  box-shadow:
+    0 0 0 0.26cqw #e6c180,
+    inset 0 0 0 0.25cqw #ebd19d,
+    inset 0 0 0 0.42cqw var(--rim);
+  margin: 0 3.2cqw;
+  padding: 1.7cqw 1.45cqw 1.5cqw;
+  position: relative;
+}
+.gilding:before,
+.gilding:after {
+  content: "";
+  background:
+    url(../assets/images/rf-medallion.svg) top/contain no-repeat,
+    url(../assets/images/rf-medallion.svg) bottom/contain no-repeat;
+  width: 3.7cqw;
+  position: absolute;
+  top: -1.9cqw;
+  bottom: -1.9cqw;
+}
+.gilding:before {
+  right: -1.9cqw;
+}
+.gilding:after {
+  left: -1.9cqw;
+}
+.folioLines {
+  font: 5.45cqw/1 var(--script);
+  -webkit-user-select: none;
+  user-select: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  display: flex;
+}
+.mLine,
+.chapterBand {
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  height: 9.48cqw;
+  display: flex;
+}
+.ink {
+  white-space: nowrap;
+  transform-origin: 50%;
+  direction: rtl;
+  flex: none;
+  align-items: center;
+  width: max-content;
+  display: flex;
+}
+.glyphs {
+  cursor: pointer;
+  outline-offset: 2px;
+  border-radius: 0.65cqw;
+  line-height: 1.45;
+  display: block;
+}
+.glyphs:hover,
+.glyphs:focus-visible {
+  background: #24846325;
+}
+.glyphs.chosen {
+  background: #e6c37247;
+}
+.glyphs.known {
+  color: var(--inkgreen);
+}
+.glyphs.covered {
+  background: var(--warm);
+  color: #0000;
+  box-shadow: inset 0 0 0 1px var(--sheet);
+}
+.glyphs.covered.chosen {
+  background: var(--track);
+  outline: 1px solid var(--gold);
+}
+.invocation {
+  white-space: nowrap;
+  width: 100%;
+  font-family:
+    Amiri Quran,
+    serif;
+}
+.invocation svg {
+  max-width: 100%;
+  height: 88%;
+  display: block;
+}
+.invocation span {
+  font-size: 0.85em;
+  transform: translateY(-0.16em);
+}
+.chapterBand {
+  isolation: isolate;
+  width: 100%;
+  color: var(--inkgreen);
+  font: 5.5cqw/1 Madinatitle;
+  position: relative;
+}
+.chapterBand:before {
+  content: "";
+  border: 0.52cqw double var(--rim);
+  z-index: -1;
+  background:
+    url(../assets/images/rf-medallion.svg) 2%/6.3cqw 6.3cqw no-repeat,
+    url(../assets/images/rf-medallion.svg) 98%/6.3cqw 6.3cqw no-repeat,
+    url(../assets/images/rf-pattern.svg) 50%/8cqw,
+    #ecd399;
+  border-radius: 0.5cqw;
+  position: absolute;
+  inset: 0.65cqw 0;
+}
+.chapterBand span {
+  background: var(--sheet);
+  text-align: center;
+  border: 0.25cqw solid var(--rim);
+  min-width: 42cqw;
+  height: 7.2cqw;
+  box-shadow: 0 0 0 0.26cqw var(--inkgreen);
+  border-radius: 50%/100%;
+  padding-top: 0.32cqw;
+}
+.illuminated {
+  background: linear-gradient(90deg, #d9b66a47, #0000 12% 88%, #d9b66a47);
+  padding: 0 0.65cqw;
+}
+.illuminated .folioLines {
+  padding: 2cqw 0 3cqw;
+  font-size: 6.2cqw;
+}
+.illuminated .mLine {
+  height: 11.2cqw;
+}
+.illuminated .chapterBand {
+  height: 11cqw;
+  margin-bottom: 2cqw;
+  font-size: 6.7cqw;
+}
+.illuminated .chapterBand span {
+  min-width: 48cqw;
+  height: 9cqw;
+  padding-top: 0.55cqw;
+}
+.crown {
+  background: url(../assets/images/rf-crown.svg) 50%/100% 100% no-repeat;
+  height: 15.4cqw;
+}
+.lower {
+  transform: rotate(180deg);
+}
+.pending {
+  place-items: center;
+  height: 135cqw;
+  font: 15px Noto Sans Arabic Variable;
+  display: grid;
+}
+.dark .folio {
+  color: #fcf8e8;
+  --sheet: #232f29;
+  --inkgreen: #e6cc8f;
+  background: #232f29;
+  border-color: #856a3d;
+  box-shadow: 0 3px #15241f;
+}
+.dark .chapterBand:before {
+  background-color: #67502e;
+}
+@media (width<=1020px) {
+  .reader.read {
+    gap: 15px;
+  }
+  .readerPanel .readerHead {
+    padding: 15px 14px 0;
+  }
+  .readerPanel .tools {
+    gap: 7px;
+  }
+  .readerPanel .visibility span {
+    display: none;
+  }
+  .readerPanel .readerActions {
+    margin: 0 14px;
+  }
+}
+@media (width<=820px) {
+  .reader.read {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 11px;
+    display: flex;
+  }
+  .readerPanel {
+    position: static;
+  }
+  .readerPanel .readerHead {
+    justify-content: space-between;
+    gap: 6px;
+    padding: 11px 14px 0;
+  }
+  .readerPanel .readerHead h2 {
+    display: none;
+  }
+  .readerPanel .readerHead .chip {
+    order: 0;
+    width: auto;
+    padding: 4px 11px;
+  }
+  .readerPanel .player {
+    grid-template-columns: 1fr auto 1fr;
+    padding: 11px 14px;
+  }
+  .readerPanel .transport {
+    grid-area: auto;
+    gap: 3px;
+  }
+  .readerPanel .readerActions {
+    flex-direction: row;
+    padding: 12px 0;
+  }
+  .readerPanel .readerActions button {
+    padding: 8px 6px;
+  }
+  .readerPanel .reciter {
+    font-size: 12px;
+  }
+  .openBook {
+    flex-wrap: wrap;
+    padding: 18px 20px;
+  }
+  .openBook .row {
+    gap: 9px;
+  }
+  .openBook .primary {
+    min-height: 40px;
+    padding: 8px 11px;
+    font-size: 14px;
+  }
+  .openBook b {
+    font-size: 25px;
+  }
+  .openBook .pageJump {
+    padding: 7px 10px;
+  }
+}
+@media (width<=600px) {
+  .readerPanel {
+    margin: 0 5px;
+  }
+  .folioScroll {
+    padding-inline: 1px;
+  }
+  .readerPanel .player {
+    padding: 11px 8px;
+  }
+  .openBook .row {
+    justify-content: space-between;
+    width: 100%;
+  }
+}

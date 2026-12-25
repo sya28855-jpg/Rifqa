@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 85">
+<defs>
+ <pattern id="tile" width="25" height="25" patternUnits="userSpaceOnUse"><path fill="#1e625a" d="M0 0h25v25H0z"/><path stroke="#e3bf76" stroke-width=".65" fill="none" d="M0 12.5 9 9 12.5 0 16 9 25 12.5 16 16 12.5 25 9 16Z M0 0 25 25M25 0 0 25"/><circle cx="12.5" cy="12.5" r="3" fill="#c68351" stroke="#fff6cc"/></pattern>
+ <g id="lotus" stroke="#976834" stroke-width=".8" stroke-linejoin="round">
+  <path d="M0 0C-34-1-28-22-38-24Q-24-27-15-15Q-14-34 0-45Q14-34 15-15Q24-27 38-24C28-22 34-1 0 0" fill="#e4ba71"/>
+  <path d="M0-4Q-21-16 0-38Q21-16 0-4M-12-5Q-28-7-30-20ZM12-5Q28-7 30-20Z" fill="#0b5c55"/>
+  <path d="M0-9Q-12-17 0-29Q12-17 0-9" fill="#f1d391"/><circle cy="-18" r="4" fill="#b45339"/>
+ </g>
+ <g id="side">
+  <path fill="url(#tile)" stroke="#b28345" stroke-width="2" d="M0 80V8Q13 40 52 31Q81 21 92 42Q117 33 138 45L201 78Z"/>
+  <path stroke="#eed194" stroke-width="3" fill="none" d="M3 75V20Q18 40 54 34Q81 25 91 46Q117 36 138 49L187 76Z"/>
+  <use xlink:href="#lotus" transform="translate(44 76) scale(.86)"/>
+  <use xlink:href="#lotus" transform="translate(111 77) scale(.73)"/>
+  <path d="M85 76Q92 14 127 37T197 50Q229 41 250 5" fill="none" stroke="#bd914e" stroke-width="1.4"/>
+  <use xlink:href="#lotus" transform="translate(172 75) rotate(-25) scale(.72)"/>
+  <use xlink:href="#lotus" transform="translate(92 38) rotate(-48) scale(.42)"/>
+  <use xlink:href="#lotus" transform="translate(7 23) rotate(24) scale(.48)"/>
+  <path d="M12 47Q48 3 67 21T115 25M130 40Q162 10 191 32T246 29" fill="none" stroke="#be8e41"/>
+  <use xlink:href="#lotus" transform="translate(190 32) rotate(-28) scale(.49)"/>
+ </g>
+</defs>
+<use xlink:href="#side"/><use xlink:href="#side" transform="translate(500 0) scale(-1 1)"/>
+<use xlink:href="#lotus" transform="translate(250 79) scale(1.7)"/>
+<path d="M0 79H500M0 83H500" stroke="#b28843" stroke-width="2"/>
+</svg>

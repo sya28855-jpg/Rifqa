@@ -1,0 +1,442 @@
+#startup {
+  text-align: center;
+  padding: 15vh 1em;
+  color: #12634f;
+  font-size: 1.375rem;
+}
+html {
+  scroll-padding-block: 5rem;
+}
+img,
+video,
+iframe {
+  max-inline-size: 100%;
+}
+img,
+video {
+  object-fit: contain;
+}
+.cover img,
+.voiceOption img,
+.voiceChoice img {
+  object-fit: cover;
+}
+
+/* Override compact icon dimensions, including those set by individual toolbars. */
+:is(
+  button,
+  a[href],
+  select,
+  input:not([type="hidden"]),
+  textarea,
+  summary,
+  .verse.concealed
+) {
+  min-width: 44px !important;
+  min-height: 44px !important;
+  touch-action: manipulation;
+}
+:is(button, a[href], select, input, textarea) {
+  max-width: 100%;
+}
+:is(
+    .row,
+    .stack,
+    .columns,
+    .grid,
+    .roomGrid,
+    .quizGrid,
+    .films,
+    .readerHead,
+    .player,
+    .modal
+  )
+  > :where(div, section, article, aside, form, label, h2, span) {
+  min-width: 0;
+}
+:is(
+  .message,
+  .filmText,
+  .toast,
+  .modal p,
+  .hub h2,
+  .stack label,
+  .quizPrompt,
+  .option,
+  .link,
+  .readerItem strong
+) {
+  overflow-wrap: anywhere;
+}
+:is(
+  .readerActions,
+  .gradeFilters,
+  .heading,
+  .listenChips,
+  .quickEnds,
+  .modeChoices,
+  .trainingButtons,
+  .turnControls,
+  .ayahActions,
+  .topicTabs,
+  .row.manage,
+  .passageEnds .row
+) {
+  flex-wrap: wrap;
+}
+dialog {
+  max-inline-size: calc(100vw - 1rem);
+  max-block-size: calc(100dvh - 1rem);
+  overscroll-behavior: contain;
+}
+dialog .modal {
+  max-inline-size: 100%;
+}
+dialog :is(select, input, textarea) {
+  box-sizing: border-box;
+}
+.verseTrack {
+  scroll-snap-type: x proximity;
+}
+.verseTrack button {
+  scroll-snap-align: center;
+  flex-basis: 44px;
+}
+.readerHead {
+  flex-wrap: wrap;
+}
+.readerHead .tools {
+  margin-inline-start: auto;
+}
+.readerHead .chip {
+  white-space: normal;
+}
+.player .voiceChoice {
+  min-width: 0;
+  justify-self: start;
+}
+.reader:not(.read),
+.readerPanel {
+  container: player / inline-size;
+}
+@container player (max-width: 540px) {
+  .reader .player.row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.4rem 0.5rem;
+    padding: 0.75rem;
+    align-items: center;
+  }
+  .player .transport {
+    grid-area: 2/1/3/-1;
+    justify-content: center;
+    gap: clamp(1rem, 6vw, 2rem);
+  }
+  .player .voiceChoice {
+    font-size: 0.875rem;
+    gap: 0.3rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .reader .playerTools {
+    gap: 0.25rem;
+  }
+  .playerTools .repeat span {
+    display: inline;
+  }
+  .readerHead .row:first-child {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 980px) {
+  .topRead nav {
+    display: none;
+  }
+  .topbar nav a {
+    gap: 0.25rem;
+  }
+  .topbar .userTools {
+    gap: 0.125rem;
+  }
+}
+@media (max-width: 720px) {
+  input:not([type="range"]),
+  textarea,
+  select {
+    font-size: 1rem !important;
+  }
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .topbar nav {
+    padding-inline: max(0.25rem, env(safe-area-inset-left))
+      max(0.25rem, env(safe-area-inset-right));
+  }
+  .topbar nav a {
+    font-size: clamp(0.73rem, 3.2vw, 0.875rem);
+    line-height: 1.5;
+  }
+  .topbar .userTools :is(.account, .openMenu) {
+    margin: 0;
+  }
+  .topbar .userTools .account {
+    gap: 2px;
+  }
+  .readerHead .tools {
+    gap: 0.25rem;
+  }
+  .reader .readerHead {
+    gap: 0.375rem;
+    padding-inline: 0.75rem;
+  }
+  .reader .readerHead .visibility {
+    padding-inline: 0.25rem;
+  }
+  .reader .readerActions {
+    justify-content: space-evenly;
+    gap: 0.5rem;
+  }
+  .social .feedGrid aside {
+    grid-template-columns: 1fr;
+  }
+  .voiceFilter,
+  .hubTabs,
+  .tabs {
+    flex-wrap: wrap;
+  }
+  .topRead .readingTools {
+    gap: 2px;
+    min-width: 0;
+  }
+  .topRead .location {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .topRead .brand {
+    justify-content: center;
+  }
+  .topRead .location span span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topRead .location svg {
+    flex-shrink: 0;
+  }
+  .reader .bottomRead {
+    display: flex;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .bottomRead :is(.pageControls, .readerExtras, .verseControls) {
+    gap: 0;
+  }
+  .bookFooter .listenRow {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .bookFooter .pageSeek input {
+    height: 44px;
+  }
+  .bookFooter .voiceChoice {
+    line-height: 1.5;
+  }
+  .readerRoot ~ .toast {
+    bottom: 28%;
+    max-width: 90vw;
+  }
+  .modal .listenChips {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .modal .listenChips button {
+    flex: 1 0 22%;
+  }
+  .modal .delayChoice button {
+    flex-basis: 30%;
+  }
+  .modal .listenChips button bdi {
+    white-space: normal;
+  }
+  .modal .listenChips button svg {
+    width: 12px;
+  }
+  .modal .listenChips button {
+    padding-inline: 2px;
+  }
+  .modal .listenApply {
+    flex-wrap: wrap;
+  }
+  .modal .listenApply button {
+    flex: 1 1 8rem;
+  }
+  .readerDrawer .papers {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 465px) {
+  .reader .bottomRead {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    row-gap: 2px;
+  }
+  .bottomRead .verseControls {
+    grid-area: 1/1/2/-1;
+    justify-content: space-evenly;
+    width: min(82%, 16rem);
+  }
+  .bottomRead .pageControls,
+  .bottomRead .readerExtras {
+    justify-content: space-evenly;
+    width: 100%;
+  }
+  .pageStage:not(.spread) .folioScroll {
+    width: 100%;
+  }
+  .pageStage:not(.spread) .folio {
+    min-height: 151cqw;
+  }
+  .pageStage .folioHead {
+    height: max(44px, 7.4cqw);
+    font-size: max(0.875rem, 3.8cqw);
+  }
+  .readerHead .tools .vline {
+    display: none;
+  }
+  .readerHead h2 {
+    font-size: 1rem;
+  }
+  .readerHead .chip {
+    padding-inline: 0.375rem;
+  }
+  .reader .readerHead .row:first-child {
+    gap: 0.3rem;
+  }
+  .modal .passageEnds {
+    grid-template-columns: 100%;
+  }
+  .modal .listenBlock {
+    min-width: 0;
+  }
+  .modal .row.between {
+    flex-wrap: wrap;
+  }
+  .modal > .row.between:first-child {
+    flex-wrap: nowrap;
+  }
+  .modal .row.between h2 {
+    font-size: 1.1rem;
+  }
+  .categories button {
+    flex: 1 0 auto;
+  }
+  .wirdProgress .verseTrack:has(> :last-child:nth-child(-n + 8)) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  }
+}
+@media (max-width: 380px) {
+  .topbar .brand {
+    gap: 3px;
+  }
+  .topbar .brand img {
+    width: 32px;
+  }
+  .topbar .brand span {
+    font-size: 1.75rem;
+  }
+  .topbar nav a {
+    gap: 0.25rem;
+  }
+  .topRead .location {
+    padding-inline: 0.25rem;
+  }
+  .topRead .location svg {
+    display: none;
+  }
+  .shortcuts {
+    gap: 0.375rem;
+  }
+  .quick .quickLabel b {
+    font-size: 0.8125rem;
+  }
+  .reader .readerHead .tools {
+    gap: 0;
+  }
+  .reader .readerHead {
+    padding-inline: 0.5rem;
+  }
+  .reader .readerHead h2 svg {
+    display: none;
+  }
+  .reader.session .readerHead > .row:first-child {
+    flex: 1;
+  }
+  .hub .hubTabs button {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .modal {
+    padding-inline: 0.875rem;
+  }
+  .openBook > .row {
+    flex-wrap: wrap;
+  }
+  .openBook > .row button {
+    width: 100%;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .printView .reader.read:not(.quiet) {
+    min-height: 34rem;
+  }
+  .readerRoot {
+    overflow-y: auto;
+  }
+  .pageStage:not(.spread) .folioScroll {
+    width: min(100%, 24rem);
+  }
+  .pageStage:not(.spread) .folio {
+    min-height: 150cqw;
+  }
+}
+/* Keep each verse in its own hit box, including when the text wraps. */
+.script .verse {
+  display: inline-block;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+.pageStage .folioHead {
+  min-height: 44px;
+}
+.pageStage .folio:has(.glyphs[role="button"]) {
+  min-height: calc(44px + 9cqw + var(--lines) * 46px + var(--ornaments));
+}
+.pageStage .mLine .glyphs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-height, 44px);
+  min-width: var(--tap-width, 44px);
+}
+.pageStage .mLine .glyphs bdo {
+  flex: none;
+}
+.plainPage .plainVerse {
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.plainPage h2 {
+  font-size: 1rem;
+  text-align: center;
+  padding-block: 0.5rem;
+}
+.searchCount:empty,
+.fieldHint:empty {
+  display: none;
+}
+.pageStage .folioScroll {
+  container-type: inline-size;
+}

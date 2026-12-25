@@ -1,0 +1,853 @@
+.readerRoot,
+.readerRoot .reading.printView {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+.readerRoot {
+  background: var(--bg);
+  height: 100dvh;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.printView .reader.read {
+  background: var(--leaf);
+  width: 100%;
+  height: 100%;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border-radius: 0;
+  grid-template: auto minmax(0, 1fr) auto/minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  display: grid;
+}
+.pageStage {
+  cursor: pointer;
+  grid-row: 2;
+  justify-content: center;
+  min-height: 0;
+  display: flex;
+  container-type: size;
+}
+.pageStage .folioScroll {
+  overscroll-behavior: contain;
+  width: min(100cqw, 61cqh);
+  height: 100%;
+  padding: 0;
+  position: static;
+  overflow: auto;
+}
+.spread .folioScroll {
+  width: min(48cqw, 61cqh);
+}
+.spread .even {
+  order: 2;
+}
+.spread {
+  gap: 2vw;
+}
+.spread:before {
+  content: "";
+  background: linear-gradient(#0000, #98846288, #0000);
+  width: 1px;
+  height: 94%;
+  position: absolute;
+  top: 3%;
+}
+.pageStage .folio {
+  --sheet: var(--leaf);
+  --inkgreen: var(--sage);
+  height: 100%;
+  min-height: 0;
+  color: var(--letters);
+  background: var(--leaf);
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  flex-direction: column;
+  display: flex;
+  overflow: clip;
+}
+.spread .folio {
+  min-height: min(74cqw, 100cqh);
+}
+.pageStage .folioHead,
+.pageStage .folioFoot {
+  height: 7.4cqw;
+  color: var(--letters);
+  opacity: 0.87;
+  flex-direction: row-reverse;
+  flex: none;
+  padding: 0 2.8cqw;
+  font-size: 3.8cqw;
+  font-weight: 500;
+}
+.pageStage .folioFoot {
+  justify-content: flex-start;
+  gap: 0;
+  position: relative;
+}
+.pageStage .folioFoot:after {
+  display: none;
+}
+.pageStage .folioFoot:before {
+  width: 4.9cqw;
+  height: 4.9cqw;
+}
+.folioFoot time {
+  font-family: Noto Sans Arabic Variable;
+  font-size: 3cqw;
+  position: absolute;
+  right: 3cqw;
+}
+.folioFoot span {
+  border: 1px solid #54856499;
+  border-radius: 0 40% 40% 0;
+  padding: 0 3cqw;
+  line-height: 4.2cqw;
+}
+.pageStage .gilding {
+  box-shadow: none;
+  background: 0 0;
+  border: none;
+  outline: 0;
+  flex-direction: column;
+  flex: 1;
+  margin: 0;
+  padding: 0 2.2cqw;
+  display: flex;
+}
+.pageStage .gilding:before,
+.pageStage .gilding:after {
+  display: none;
+}
+.pageStage .folioLines {
+  flex: 1;
+  min-height: 0;
+  font-size: 5.95cqw;
+}
+.pageStage .mLine,
+.pageStage .chapterBand {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+.pageStage .chapterBand:before {
+  background-color: #d1af6a;
+  height: 8.6cqw;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.pageStage .illuminated .chapterBand:before {
+  height: 10cqw;
+}
+.night .pageStage .chapterBand:before {
+  background-color: #244738;
+}
+.pageStage .illuminated .folioLines {
+  font-size: 6.55cqw;
+}
+.pageStage .illuminated .crown {
+  height: 14cqw;
+}
+.night .crown {
+  filter: brightness(0.8);
+}
+.pageStage .pending {
+  height: auto;
+}
+.heavy .ink,
+.heavy .invocation span {
+  -webkit-text-stroke: 0.022em;
+}
+.heavy .invocation path {
+  stroke: currentColor;
+  stroke-width: 55px;
+  stroke-linejoin: round;
+}
+.night .pageStage .covered {
+  background: #34463d;
+}
+.pageStage .covered {
+  background: #e4e1da;
+}
+.quiet .glyphs:not(.covered) {
+  box-shadow: none;
+  background: 0 0;
+  outline: none;
+}
+.quiet .known:not(.covered) {
+  color: inherit;
+}
+.readerBar {
+  color: var(--text);
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  display: flex;
+}
+.bookHeader,
+.bookFooter {
+  background: var(--card);
+  z-index: 1;
+  position: relative;
+}
+.topRead {
+  min-height: 66px;
+}
+.topRead .brand span {
+  font-size: 34px;
+}
+.topRead .brand img {
+  width: 41px;
+}
+.topRead nav {
+  gap: clamp(13px, 2vw, 32px);
+}
+.topRead nav a {
+  font-size: 15px;
+}
+.readingTools {
+  gap: 5px;
+}
+.readerBar .icon {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+}
+.readerBar .icon,
+.readerBar .studyTools,
+.readerBar .location {
+  color: var(--accent);
+}
+.openMenu.icon,
+.readerBar .location,
+.studyTools {
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 12px;
+}
+.openMenu.icon {
+  margin-right: 6px;
+}
+.openMenu.icon:hover,
+.readerBar .location:hover,
+.studyTools:hover {
+  background: var(--track);
+}
+.readerBar .location {
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.location > span {
+  white-space: nowrap;
+  align-items: center;
+  gap: 0.3em;
+  min-width: 0;
+  display: flex;
+}
+.location span span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.bookFooter {
+  border-top: 1px solid var(--line);
+}
+.bottomRead {
+  grid-template-columns: 1fr auto 1fr;
+  gap: 4px;
+  width: min(96%, 720px);
+  min-height: 64px;
+  margin: auto;
+  padding: 6px 0;
+  display: grid;
+}
+.pageControls,
+.verseControls,
+.readerExtras {
+  align-items: center;
+  gap: 4px;
+  display: flex;
+}
+.readerExtras {
+  justify-content: flex-end;
+  gap: 10px;
+}
+.verseControls {
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--line);
+  touch-action: manipulation;
+  direction: ltr;
+  border-radius: 32px;
+  padding: 3px 8px;
+}
+.verseControls svg {
+  fill: currentColor;
+  stroke-width: 1.4px;
+  width: 19px;
+  height: 19px;
+}
+.verseControls .icon:not(.readPlay):not(:disabled):hover {
+  background: var(--card);
+}
+.verseControls .lucide-play {
+  margin-left: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pageStage .glyphs:not(.covered) {
+    transition:
+      background-color 0.16s,
+      box-shadow 0.16s;
+  }
+  .verseControls .icon:not(:disabled):active svg {
+    transform: scale(0.88);
+  }
+}
+.reader.read:not(.quiet) .pageStage .glyphs.chosen:not(.covered) {
+  background: color-mix(in srgb, var(--gold) 23%, transparent);
+  box-shadow: inset 0 -0.32cqw var(--gold);
+}
+.bottomRead .pageJump {
+  white-space: nowrap;
+  gap: 5px;
+}
+.studyTools {
+  white-space: nowrap;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.studyTools svg {
+  width: 20px;
+}
+.bottomRead .readPlay {
+  background: var(--strong);
+  color: #fff;
+  width: 44px;
+  height: 44px;
+}
+.bottomRead .readPlay:hover {
+  color: #fff;
+  background: #0a4c3c;
+}
+.readPlay svg {
+  width: 18px;
+}
+@media (width>=721px) {
+  .printView .reader.read:not(.quiet) {
+    background: var(--bg);
+  }
+  .reader:not(.quiet) .pageStage {
+    isolation: isolate;
+    margin-block: 14px;
+  }
+  .reader:not(.quiet) .folioScroll {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--gold) 35%, var(--line)),
+      0 5px 26px #1433260e;
+    border-radius: 15px;
+  }
+  .reader:not(.quiet) .pageStage:before {
+    content: "";
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.12;
+    background: url(../assets/images/rf-pattern.svg) 50%/104px;
+    position: absolute;
+    inset: -14px 0;
+    -webkit-mask-image: linear-gradient(90deg, #000, #0000 36% 64%, #000);
+    mask-image: linear-gradient(90deg, #000, #0000 36% 64%, #000);
+  }
+  .reader:not(.quiet) .pageStage:after {
+    content: "";
+    z-index: -2;
+    pointer-events: none;
+    opacity: 0.19;
+    background: url(../assets/images/rf-landscape.webp) 0 100% / auto
+      min(32vw, 55vh) no-repeat;
+    position: absolute;
+    inset: -14px 0;
+    -webkit-mask-image: linear-gradient(0deg, #000, #0000 min(31vw, 54vh));
+    mask-image: linear-gradient(0deg, #000, #0000 min(31vw, 54vh));
+  }
+  .reader:not(.quiet) .folioHead,
+  .reader:not(.quiet) .folioFoot {
+    color: var(--sage);
+  }
+}
+@media (width<=1150px) {
+  .topRead nav {
+    gap: 10px;
+  }
+  .topRead nav a {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .readingTools {
+    gap: 2px;
+  }
+}
+@media (width>=721px) and (width<=980px) {
+  .topRead nav a svg,
+  .userTools .vline {
+    display: none;
+  }
+  .userTools {
+    gap: 2px;
+  }
+  .topbar nav {
+    gap: 6px;
+  }
+  .brand {
+    gap: 5px;
+  }
+  .brand img {
+    width: 35px;
+  }
+  .brand span {
+    font-size: 31px;
+  }
+}
+@media (width<=850px) {
+  .topRead nav {
+    display: none;
+  }
+  .topRead {
+    min-height: 58px;
+  }
+}
+@media (width<=720px) {
+  .topRead {
+    min-height: 55px;
+  }
+  .topRead .brand img {
+    width: 32px;
+  }
+  .topRead .brand span {
+    font-size: 28px;
+  }
+  .topRead .brand {
+    gap: 3px;
+  }
+  .readingTools {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .topRead .location {
+    max-width: 36vw;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .topRead .icon {
+    width: 36px;
+    height: 36px;
+  }
+  .topRead .icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .topRead .openMenu {
+    margin: 0;
+  }
+  .bottomRead {
+    min-height: 56px;
+  }
+}
+@media (width<=520px) {
+  .topRead .brand span,
+  .userTools .vline {
+    display: none;
+  }
+  .userTools .openMenu {
+    margin-right: 3px;
+  }
+  .userTools {
+    gap: 4px;
+  }
+  .userTools .account {
+    margin-inline: 5px;
+  }
+}
+@media (width<=390px) {
+  .userTools .account > svg {
+    display: none;
+  }
+  .readerBar.topRead {
+    gap: 4px;
+    width: 96%;
+  }
+  .topRead .icon {
+    width: 33px;
+  }
+  .topRead .location {
+    gap: 3px;
+    max-width: 36vw;
+    padding: 6px;
+  }
+  .bottomRead .readPlay {
+    width: 39px;
+    height: 39px;
+  }
+}
+.readerRoot ~ .toast {
+  pointer-events: none;
+  bottom: 65px;
+}
+.toolDialog .modal {
+  padding: 15px 0 0;
+}
+.toolDialog .modal > .row {
+  padding: 0 18px;
+}
+.printView .toolDialog .readerPanel {
+  box-shadow: none;
+  border: 0;
+  position: static;
+}
+.toolDialog .readerHead h2 {
+  display: none;
+}
+.toolDialog .readerPanel .chip {
+  order: 0;
+  width: auto;
+  max-width: 100%;
+  padding: 6px 8px;
+}
+.toolDialog .readerHead {
+  gap: 5px;
+  padding: 14px;
+}
+.toolDialog .visibility span {
+  display: none;
+}
+dialog.readerDrawer {
+  background: var(--bg);
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  border-radius: 0 23px 23px 0;
+  width: min(378px, 88vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 auto 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.readerDrawer[open] {
+    animation: 0.22s ease-out menuIn;
+  }
+  @keyframes menuIn {
+    0% {
+      transform: translate(-90%);
+    }
+    to {
+      transform: translate(0);
+    }
+  }
+}
+dialog.readerDrawer::backdrop {
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  background: #0a241e6b;
+}
+.readerDrawer .modal {
+  min-height: 100%;
+  padding: 0 15px max(18px, env(safe-area-inset-bottom));
+}
+.readerDrawer .modal > .row {
+  background:
+    linear-gradient(90deg, #fbf6e808 22%, #fbf6e8 72%),
+    url(../assets/images/rf-landscape.webp) 25% / auto 100%,
+    #fbf6e8;
+  height: 110px;
+  margin: 0 -15px -17px;
+  padding: 16px 20px 22px;
+}
+.readerDrawer .brand {
+  color: #106350;
+  gap: 6px;
+}
+.readerDrawer .brand img {
+  width: 42px;
+}
+.readerDrawer .brand span {
+  font-size: 36px;
+}
+.readerDrawer h2 + .icon {
+  color: #124d3f;
+  background: #fffef2ec;
+  align-self: flex-start;
+  width: 34px;
+  height: 34px;
+}
+.readerDrawer section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  gap: 2px;
+  margin-top: 13px;
+  padding: 9px;
+  display: grid;
+  position: relative;
+  box-shadow: 0 2px 9px #11241e04;
+}
+.readerDrawer section:first-of-type {
+  margin-top: 0;
+}
+.readerDrawer h3 {
+  color: var(--sub);
+  align-items: center;
+  gap: 12px;
+  margin: 5px 12px 4px;
+  font-size: 14px;
+  display: flex;
+}
+.readerDrawer h3:after {
+  content: "";
+  background: var(--line);
+  flex: 1;
+  height: 1px;
+}
+.readerDrawer section > button,
+.readerDrawer .paperLabel,
+.subMenu button,
+.readerDrawer section > a {
+  text-align: right;
+  border-radius: 11px;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 7px 12px;
+  font-size: 15px;
+  font-weight: 550;
+  display: flex;
+}
+.readerDrawer section > button:hover,
+.readerDrawer section > [aria-current],
+.readerDrawer button[aria-expanded="true"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.readerDrawer section > [aria-current] {
+  font-weight: 700;
+}
+.readerDrawer section svg {
+  color: var(--accent);
+  width: 21px;
+  height: 21px;
+}
+.readerDrawer .end {
+  color: var(--muted);
+  width: 16px;
+  margin-right: auto;
+}
+.readerDrawer [aria-expanded="true"] .end {
+  transform: rotate(180deg);
+}
+.readerDrawer [role="switch"] i {
+  background: color-mix(in srgb, var(--muted) 50%, var(--card));
+  border-radius: 25px;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  margin-right: auto;
+  padding: 3px;
+}
+.readerDrawer [role="switch"] i:before {
+  content: "";
+  background: #fff;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  margin-right: auto;
+  display: block;
+  box-shadow: 0 1px 3px #1233;
+}
+.readerDrawer [aria-checked="true"] i {
+  background: var(--strong);
+}
+.readerDrawer [aria-checked="true"] i:before {
+  margin: 0;
+}
+.readerDrawer .paperLabel small {
+  margin-right: auto;
+  font-size: 12px;
+  font-weight: 400;
+}
+.readerDrawer .papers {
+  gap: 13px;
+  padding: 3px 14px 12px;
+  display: flex;
+}
+.papers button {
+  border: 1px solid #a9987455;
+  border-radius: 9px;
+  flex: 1;
+  height: 36px;
+}
+.papers img {
+  width: 24px;
+}
+.papers button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 4px var(--accent);
+}
+.subMenu {
+  background: var(--bg);
+  border-radius: 12px;
+  gap: 7px;
+  padding: 9px;
+  display: grid;
+}
+.subMenu label {
+  gap: 6px;
+  padding: 5px;
+  font-size: 14px;
+  display: grid;
+}
+.subMenu input,
+.subMenu select {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+.subMenu button {
+  background: var(--card);
+  min-height: 38px;
+  font-size: 14px;
+}
+.readerDrawer small {
+  overflow-wrap: anywhere;
+}
+.verseResults button {
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  font: 20px/1.8 Noto Naskh Arabic Variable;
+  display: block;
+}
+.verseResults small {
+  color: var(--accent);
+  font: 13px Noto Sans Arabic Variable;
+}
+@media (width<=600px) {
+  .bottomRead {
+    gap: 0;
+    padding: 3px 0;
+    display: flex;
+  }
+  .bottomRead .pageJump {
+    padding: 7px 6px;
+    font-size: 13px;
+  }
+  .studyTools {
+    gap: 5px;
+    padding: 6px;
+  }
+  .pageControls,
+  .readerExtras,
+  .verseControls {
+    gap: 0;
+  }
+  .verseControls {
+    padding: 2px;
+  }
+  .studyTools {
+    width: 40px;
+    height: 40px;
+  }
+  .studyTools span {
+    display: none;
+  }
+  .readerDrawer section {
+    padding: 12px;
+  }
+}
+.readerExtras .voiceMic.icon {
+  background: color-mix(in srgb, var(--gold) 15%, var(--card));
+  color: var(--accent);
+  border-radius: 12px;
+}
+.readerExtras .voiceMic.icon:hover {
+  background: var(--track);
+}
+@media (width>=601px) and (width<=760px) {
+  .readerExtras {
+    gap: 3px;
+  }
+  .readerExtras .studyTools {
+    padding-inline: 8px;
+  }
+}
+@media (width<=465px) {
+  .bottomRead .pageJump span,
+  .bottomRead .pageJump svg {
+    display: none;
+  }
+  .bottomRead .pageJump {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 4px;
+  }
+}
+@media (width<=380px) {
+  .readerBar.bottomRead {
+    width: 98%;
+  }
+  .bottomRead .icon:not(.readPlay),
+  .bottomRead .readerExtras .studyTools {
+    width: 36px;
+  }
+}
+@media (width<=340px) {
+  .bottomRead .icon:not(.readPlay),
+  .bottomRead .readerExtras .studyTools {
+    width: 33px;
+  }
+  .bottomRead .pageJump {
+    min-width: 35px;
+  }
+}
+@media (width<=360px) {
+  .bottomRead .studyTools {
+    width: 36px;
+  }
+  .readerDrawer section > button,
+  .subMenu button {
+    gap: 6px;
+    padding: 6px;
+    font-size: 13px;
+  }
+  .readerBar .icon {
+    width: 36px;
+  }
+}
+.dark header .brand img,
+.dark .papers img {
+  filter: brightness(1.7) saturate(0.8);
+}
+.dark .readerDrawer .modal > .row {
+  background:
+    linear-gradient(90deg, #0a1d1744 14%, #17372d 78%),
+    url(../assets/images/rf-landscape.webp) 25% / auto 100%,
+    #17372d;
+}
+.dark .readerDrawer .brand {
+  color: var(--accent);
+}
+.dark .readerDrawer .brand img {
+  filter: brightness(1.7) saturate(0.8);
+}
+.dark .readerDrawer h2 + .icon {
+  background: var(--card);
+  color: var(--text);
+}

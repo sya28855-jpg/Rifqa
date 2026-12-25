@@ -1,0 +1,204 @@
+:root[data-theme="cream"] {
+  --bg: #f5ecd7;
+  --card: #fff9eb;
+  --paper: #f9f1dc;
+  --text: #44341f;
+  --sub: #6b553a;
+  --muted: #7e6647;
+  --accent: #74501e;
+  --strong: #735123;
+  --tint: #f5e7c7;
+  --gold: #a27530;
+  --line: #e6d6b5;
+  --warm: #dec99f;
+  --track: #eddcb5;
+  --heroBase: #f9f1dc;
+}
+:root[data-theme="white"] {
+  --bg: #fff;
+  --card: #fff;
+  --paper: #fff;
+  --text: #172f29;
+  --sub: #49635b;
+  --muted: #5a706a;
+  --line: #dae6e0;
+  --warm: #e3e8e0;
+  --heroBase: #fff;
+}
+:root[data-theme="slate"] {
+  --bg: #202326;
+  --card: #2d3136;
+  --paper: #282c30;
+  --text: #f5f4ee;
+  --sub: #d3d9dd;
+  --muted: #abb7bf;
+  --accent: #94dec8;
+  --strong: #176752;
+  --tint: #354441;
+  --gold: #e5bc7d;
+  --line: #41484d;
+  --warm: #4b4c49;
+  --track: #46605a;
+  --heroBase: #282c30;
+}
+:root[data-theme="black"] {
+  --bg: #000;
+  --card: #101111;
+  --paper: #000;
+  --text: #f7f5ee;
+  --sub: #d5d8d6;
+  --muted: #acb5b2;
+  --accent: #93ddb3;
+  --strong: #165b40;
+  --tint: #182b20;
+  --gold: #e4be79;
+  --line: #29302e;
+  --warm: #38352c;
+  --track: #203d2e;
+  --heroBase: #101111;
+}
+.printView .reader.read {
+  --leaf: var(--paper);
+  --letters: var(--text);
+  --sage: var(--accent);
+}
+:root:not([data-theme="auto"]) .hero {
+  background-color: var(--heroBase);
+  color: var(--text);
+}
+:root:not([data-theme="auto"]) .hero:before {
+  background: linear-gradient(
+    90deg,
+    transparent 27%,
+    color-mix(in srgb, var(--heroBase) 25%, transparent) 43%,
+    var(--heroBase) 67%
+  );
+}
+:root:not([data-theme="auto"]) .hero :is(.date, .quote, .quote small) {
+  color: var(--sub);
+}
+:root:not([data-theme="auto"]) .hero .primary {
+  background: var(--strong);
+}
+:root:not([data-theme="auto"]) .readerDrawer .modal > .row {
+  background:
+    linear-gradient(90deg, transparent 13%, var(--heroBase) 76%),
+    url(../assets/images/rf-landscape.webp) left 25% center/auto 100%,
+    var(--heroBase);
+}
+:root:not([data-theme="auto"]) .readerDrawer .brand {
+  color: var(--accent);
+}
+:root:not([data-theme="auto"]) .readerDrawer h2 + .icon {
+  background: var(--card);
+  color: var(--text);
+}
+:root:not([data-theme="auto"]) .script,
+:root:not([data-theme="auto"]) .basmala {
+  color: var(--text);
+}
+:root[data-theme="cream"] .quick {
+  background: linear-gradient(115deg, var(--card), #f8eed5);
+  border-color: var(--line);
+}
+:root[data-theme="cream"] .quickLabel b,
+:root[data-theme="cream"] .quick > .lucide {
+  color: var(--accent);
+}
+:root[data-theme="cream"] .primary:not(:disabled):hover,
+:root[data-theme="cream"] .icon.play:not(:disabled):hover {
+  background: #5a3e1c;
+}
+:root:not([data-theme="auto"]) .hubBanner {
+  --banner: var(--strong);
+  background:
+    linear-gradient(90deg, transparent 22%, var(--banner) 67%),
+    url(../assets/images/rf-6.webp) left 53%/65% auto no-repeat,
+    var(--banner);
+}
+:root.dark:not([data-theme="auto"]) .hubBanner {
+  --banner: var(--card);
+  border: 1px solid var(--line);
+}
+:root.dark:not([data-theme="auto"]) .dailyBox {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--text);
+}
+:root.dark:not([data-theme="auto"]) .dailyBox p {
+  color: var(--sub);
+}
+:root.dark:not([data-theme="auto"]) .level:not([aria-pressed="true"]),
+:root.dark:not([data-theme="auto"]) .levelTabs .level {
+  background: color-mix(in srgb, var(--tone) 32%, var(--card));
+  color: var(--paint);
+}
+@media (width<=680px) {
+  :root:not([data-theme="auto"]) .hubBanner {
+    background-size: auto, cover, auto;
+  }
+}
+@media (width<=600px) {
+  :root:not([data-theme="auto"]) .hero:before {
+    background:
+      linear-gradient(var(--heroBase) 50%, transparent 72%),
+      linear-gradient(
+        to left,
+        color-mix(in srgb, var(--heroBase) 70%, transparent),
+        transparent 68%
+      );
+  }
+}
+.cheer {
+  color: var(--sub);
+  gap: 7px;
+  min-height: 34px;
+  font-size: 14px;
+}
+.cheer.liked,
+.cheer.liked:not(:disabled):hover {
+  color: #b93453;
+}
+.dark .cheer.liked,
+.dark .cheer.liked:not(:disabled):hover {
+  color: #ff9eae;
+}
+.cheer b {
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 0 8px;
+  font-size: 13px;
+}
+.thread .cheer {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 3px 12px;
+  font-size: 13px;
+}
+.thread .cheer b {
+  padding: 0;
+}
+.thread .cheer svg {
+  width: 16px;
+}
+.hub .thread .message {
+  margin-bottom: 6px;
+}
+.groupGuest {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.groupGuest button {
+  padding: 9px 13px;
+  font-size: 14px;
+}
+@media (width<=400px) {
+  .groupGuest {
+    gap: 6px;
+  }
+  .groupGuest button {
+    padding: 8px;
+    font-size: 13px;
+  }
+}

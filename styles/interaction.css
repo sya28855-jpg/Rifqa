@@ -1,0 +1,134 @@
+:root {
+  --focus-ring: var(--accent);
+}
+:is(a, button, select, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--card);
+}
+nav a[aria-current="page"] {
+  font-weight: 750;
+}
+.topbar nav a {
+  border-radius: 0.75rem;
+}
+.searchCount {
+  color: var(--sub);
+  font-size: 0.875rem;
+  margin-block: 0.5rem;
+  text-align: start;
+}
+.fieldHint {
+  font-size: 0.875rem;
+  color: var(--sub);
+  display: block;
+}
+.fieldHint.error {
+  color: #b73424;
+}
+.dark .fieldHint.error {
+  color: #ffb5a8;
+}
+input[aria-invalid="true"] {
+  border-color: #bb503a;
+}
+.plainPage {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem;
+  color: var(--letters);
+}
+.plainPage button {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  display: block;
+}
+.plainPage .plainVerse {
+  font:
+    1.5rem/2.1 "Amiri Quran",
+    serif;
+}
+.plainPage button[aria-pressed="true"] {
+  background: var(--tint);
+}
+.plainPage .retry {
+  font-size: 0.85rem;
+  color: var(--accent);
+  background: var(--tint);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.grid button.card, .quick, .film, .readerItem, .topbar nav a):hover {
+    background-color: var(--tint);
+  }
+  :is(.grid button.card, .quick, .film):hover {
+    border-color: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quick,
+  .grid button.card,
+  .film,
+  .primary,
+  .outline,
+  .icon,
+  .heartVoice,
+  .verseTrack button {
+    transition:
+      background-color 0.18s,
+      color 0.18s,
+      box-shadow 0.18s,
+      border-color 0.18s,
+      translate 0.18s,
+      scale 0.14s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.quick, .grid button.card, .film):hover {
+      translate: 0 -2px;
+      box-shadow: 0 5px 14px #10574914;
+    }
+  }
+  :is(
+      .icon,
+      .quick,
+      .primary,
+      .outline,
+      .heartVoice,
+      .verseTrack button
+    ):enabled:active {
+    scale: 0.96;
+  }
+  .heartVoice[aria-pressed="true"] svg {
+    animation: favorite 0.25s ease-out;
+  }
+  .enterView,
+  dialog:not(.readerDrawer)[open] .modal,
+  .subMenu {
+    animation: appear 0.24s ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0.45;
+      translate: 0 7px;
+    }
+    to {
+      opacity: 1;
+      translate: 0;
+    }
+  }
+  @keyframes favorite {
+    50% {
+      scale: 1.18;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

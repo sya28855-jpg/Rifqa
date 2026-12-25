@@ -1,0 +1,207 @@
+dialog.tafsirDialog {
+  width: min(94vw, 565px);
+  max-height: 92dvh;
+  overflow: hidden;
+}
+.tafsirDialog .modal {
+  flex-direction: column;
+  max-height: 90dvh;
+  padding: 0;
+  display: flex;
+}
+.tafsirDialog .modal > .row {
+  flex: none;
+  padding: 12px 20px;
+}
+.tafsirDialog .modal h2 svg {
+  color: var(--accent);
+}
+.meaningScroll {
+  text-align: start;
+  overscroll-behavior: contain;
+  padding: 0 20px 18px;
+  line-height: 2;
+  overflow-y: auto;
+}
+.meaningScroll > p {
+  color: var(--text);
+  margin: 16px 0;
+  font-size: 17px;
+  line-height: 2.05;
+}
+.meaningScroll > small {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+}
+.versePanel {
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--warm);
+  border-radius: 16px;
+  padding: 14px 16px 23px;
+}
+.versePanel b {
+  color: var(--accent);
+  font-size: 14px;
+}
+.versePanel p {
+  color: var(--text);
+  margin: 2px 0 0;
+  font:
+    400 25px/2.16 Amiri Quran,
+    serif;
+}
+.tafsirNav {
+  border-top: 1px solid var(--line);
+}
+.tafsirNav .icon {
+  background: var(--tint);
+  color: var(--accent);
+}
+dialog.withTadabbur {
+  width: min(96vw, 695px);
+}
+.meaningTabs,
+.tadViews {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  display: flex;
+}
+.meaningTabs {
+  flex: none;
+  margin: 0 20px 14px;
+}
+.meaningTabs button,
+.tadViews button:not(.icon) {
+  min-height: 39px;
+  color: var(--sub);
+  border-radius: 10px;
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+}
+.meaningTabs button[aria-pressed="true"],
+.tadViews button[aria-pressed="true"] {
+  background: var(--strong);
+  color: #fff;
+}
+.withTadabbur .versePanel {
+  padding: 10px 12px 17px;
+}
+.withTadabbur .versePanel p {
+  font-size: 23px;
+  line-height: 2;
+}
+.tadTitle {
+  margin-top: 14px;
+}
+.tadTitle .link {
+  font-size: 13px;
+}
+.tadabbur > p,
+.tadWaiting p {
+  color: var(--sub);
+  margin: 6px 0 12px;
+  font-size: 13px;
+}
+.tadViews {
+  margin-bottom: 8px;
+}
+.tadViews button:not(.icon) {
+  min-height: 34px;
+  font-size: 13px;
+}
+.tadViews .icon {
+  color: var(--accent);
+}
+.tadWaiting {
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 20px;
+  font-size: 14px;
+}
+.tadWindow {
+  border: 1px solid var(--warm);
+  background: #fff;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+.tadImage {
+  direction: ltr;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.tadWindow.zoomed .tadImage {
+  width: 175%;
+}
+.tadImage img {
+  width: 100%;
+  max-width: none;
+  display: block;
+}
+.tadImage.stops img,
+.tadImage.actions img {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.stops.tadImage {
+  aspect-ratio: 0.5/1.33;
+}
+.stops.tadImage img {
+  width: 200%;
+  top: -4%;
+}
+.stops.oddLeaf img {
+  left: -86%;
+}
+.stops.evenLeaf img {
+  left: -14%;
+}
+.actions.tadImage {
+  aspect-ratio: 0.405/.87;
+}
+.actions.tadImage img {
+  width: 247%;
+  top: -59%;
+}
+.actions.oddLeaf img {
+  left: -11%;
+}
+.actions.evenLeaf img {
+  left: -136%;
+}
+.tadabbur > small {
+  margin-top: 10px;
+  font-size: 12px;
+}
+@media (width<=520px) {
+  .meaningTabs {
+    margin-inline: 12px;
+  }
+  .meaningTabs button {
+    font-size: 13px;
+  }
+  .withTadabbur .meaningScroll {
+    padding-inline: 10px;
+  }
+  .tadViews {
+    gap: 2px;
+  }
+  .tadViews button:not(.icon) {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .tadViews .icon {
+    width: 32px;
+  }
+  .tafsirDialog .modal > .row {
+    padding: 9px 13px;
+  }
+}

@@ -1,0 +1,856 @@
+.voiceChoice,
+.voiceOption {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  align-items: center;
+  gap: 9px;
+  display: flex;
+}
+.voiceChoice {
+  border-radius: 24px;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+.bookFooter .voiceChoice {
+  margin: 3px auto 0;
+}
+.voiceChoice img,
+.voiceOption img {
+  object-fit: cover;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+}
+.voiceOption {
+  text-align: right;
+  border-radius: 14px;
+  width: 100%;
+  padding: 9px 12px;
+}
+.voiceOption img {
+  width: 46px;
+  height: 46px;
+}
+.voiceOption span {
+  margin-inline-start: auto;
+}
+.voiceOption[aria-pressed="true"],
+.voiceOption:hover,
+.voiceChoice:hover {
+  background: #58a8872e;
+}
+@media (width<=540px) {
+  .player .voiceChoice {
+    gap: 4px;
+    padding: 2px;
+    font-size: 12px;
+  }
+}
+dialog.ayahSheet {
+  border: 1px solid var(--line);
+  background: var(--card);
+  width: min(96vw, 620px);
+  color: var(--text);
+  border-radius: 26px;
+}
+.ayahSheet .modal {
+  gap: 0;
+}
+.ayahSheet h2 {
+  font-size: 17px;
+}
+.ayahSheet .versePanel {
+  background: linear-gradient(135deg, #c7a14a18, transparent), var(--paper);
+  box-shadow:
+    inset 0 0 0 4px var(--paper),
+    inset 0 0 0 5px #ba995d40;
+  border: 1px solid #ba995d70;
+  padding: 16px;
+}
+.ayahSheet .versePanel p {
+  -webkit-user-select: text;
+  user-select: text;
+  max-height: 26dvh;
+  font-size: clamp(21px, 5vw, 27px);
+  line-height: 2;
+  overflow: auto;
+}
+.ayahActions,
+.ayahTabs {
+  gap: 5px;
+  margin: 13px 0;
+  display: flex;
+}
+.ayahActions button,
+.ayahTabs button,
+.relatedVerse {
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  border-radius: 14px;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 1px;
+  font-size: 13px;
+  display: flex;
+}
+.ayahActions button {
+  flex-direction: column;
+}
+.ayahActions svg {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+}
+.ayahActions button[aria-pressed="true"],
+.ayahActions button:hover,
+.relatedVerse:hover {
+  background: var(--paper);
+  color: var(--accent);
+}
+.ayahTabs {
+  border-bottom: 1px solid var(--line);
+}
+.ayahTabs button {
+  border-bottom: 3px solid #0000;
+  border-radius: 0;
+}
+.ayahTabs button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+  font-weight: 700;
+}
+.ayahSheet .grade {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.relatedVerse {
+  text-align: start;
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+  font-size: 17px;
+  line-height: 2;
+  display: block;
+}
+.relatedVerse b {
+  color: var(--accent);
+  font-size: 13px;
+}
+@media (width<=650px) {
+  dialog.ayahSheet {
+    border-radius: 26px 26px 0 0;
+    width: 100%;
+    max-width: 100%;
+    margin: auto auto 0;
+  }
+  .ayahSheet .modal:before {
+    content: "";
+    background: var(--muted);
+    opacity: 0.5;
+    border-radius: 9px;
+    flex: none;
+    width: 42px;
+    height: 4px;
+    margin: 10px auto 0;
+  }
+  .ayahSheet .meaningScroll {
+    padding-inline: 12px;
+  }
+  .ayahSheet .tafsirNav {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .ayahTabs button,
+  .ayahActions button {
+    font-size: 12px;
+  }
+}
+dialog.voiceList {
+  border: 1px solid var(--line);
+  width: min(94vw, 440px);
+  max-height: 90dvh;
+  color: var(--text);
+  background: var(--card);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.voiceList .modal {
+  flex-direction: column;
+  gap: 0;
+  max-height: 88dvh;
+  padding: 0;
+  display: flex;
+}
+.voiceList .modal > .row {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 19px;
+}
+.voiceRows {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 8px;
+  overflow-y: auto;
+}
+.voiceRows .voiceOption {
+  text-align: start;
+  background: 0 0;
+  border: 1px solid #0000;
+  grid-template-columns: 44px 1fr 23px;
+  justify-content: stretch;
+  gap: 14px;
+  padding: 8px 12px;
+  display: grid;
+}
+.voiceRows .voiceOption img {
+  width: 44px;
+  height: 44px;
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 3px var(--line);
+}
+.voiceRows strong {
+  font-size: 16px;
+  font-weight: 500;
+}
+.voiceRows .voiceOption span {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  display: grid;
+}
+.voiceRows .voiceOption[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.voiceRows [aria-pressed="true"] span {
+  color: var(--card);
+  background: var(--accent);
+}
+.voiceRows [aria-pressed="true"] strong {
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .voiceRows .voiceOption:hover {
+    background: var(--paper);
+  }
+}
+.reader.read .pageStage .glyphs:not(.chosen):not(.covered):hover {
+  background: 0 0;
+}
+.reader.read .pageStage .glyphs {
+  -webkit-tap-highlight-color: transparent;
+}
+.reader.read .pageStage .glyphs:focus-visible {
+  outline: 1px dashed var(--accent);
+}
+.reader.read.quiet .pageStage .glyphs.chosen:not(.covered) {
+  background: color-mix(in srgb, var(--gold) 26%, transparent);
+  box-shadow: inset 0 -0.32cqw var(--gold);
+}
+.folioHead .surahName,
+button.chapterBand {
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  padding: 0;
+}
+.folioHead .surahName {
+  color: inherit;
+  font: inherit;
+}
+.listenRow,
+.clipButton,
+.repeatClip,
+.quickEnds {
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  display: flex;
+}
+.bookFooter .listenRow .voiceChoice {
+  margin: 0;
+  padding: 2px 6px;
+  font-size: 13px;
+}
+.clipButton,
+.quickEnds button {
+  font: inherit;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--accent);
+  cursor: pointer;
+  border-radius: 18px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+.clipButton[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--card);
+}
+.pageSeek {
+  width: min(93%, 700px);
+  margin: auto;
+  display: flex;
+  position: relative;
+}
+.pageSeek input[type="range"] {
+  width: 100%;
+  height: 20px;
+  min-height: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+  touch-action: pan-y;
+  background: 0 0;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.pageSeek output {
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: var(--card);
+  white-space: nowrap;
+  border-radius: 12px;
+  padding: 6px 14px;
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translate(-50%);
+  box-shadow: 0 3px 15px #0003;
+}
+.surahList .modal,
+.passage .modal {
+  flex-direction: column;
+  gap: 15px;
+  max-height: 86dvh;
+  display: flex;
+}
+.surahRows {
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+.surahRows button {
+  text-align: start;
+  width: 100%;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  background: 0 0;
+  border: none;
+  border-radius: 12px;
+  grid-template-columns: 36px auto 64px;
+  align-items: center;
+  padding: 10px;
+  display: grid;
+}
+.surahRows button:hover,
+.surahRows button[aria-current="true"] {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+.surahRows b,
+.surahRows small,
+.passage legend {
+  color: var(--accent);
+}
+.surahRows small {
+  text-align: end;
+}
+.surahRows:empty:before {
+  content: "لم نجد سورة بهذا الاسم";
+}
+.passageEnds {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  display: grid;
+}
+.passageEnds fieldset {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  display: grid;
+}
+.passageEnds legend {
+  padding-inline: 7px;
+  font-weight: 700;
+}
+.passageEnds select {
+  width: 100%;
+  min-width: 0;
+  padding: 7px;
+  font-size: 15px;
+}
+.quickEnds {
+  flex-wrap: wrap;
+}
+.repeatClip select {
+  width: auto;
+  margin-inline-start: auto;
+}
+@media (width<=380px) {
+  .listenRow {
+    gap: 2px;
+  }
+  .clipButton,
+  .quickEnds button {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+}
+.pageStage .folio {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.pageStage .folioLines .ink {
+  --word-gap: 0.096em;
+  gap: var(--word-gap);
+  letter-spacing: normal;
+  font-synthesis: none;
+}
+.pageStage .glyphs bdo {
+  gap: var(--word-gap);
+  direction: rtl;
+  flex-direction: row;
+  display: flex;
+}
+.pageStage .qcfWord {
+  white-space: pre;
+  pointer-events: none;
+  unicode-bidi: isolate-override;
+  flex: none;
+}
+dialog.surahCard {
+  width: min(94vw, 470px);
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  max-height: 90dvh;
+  overflow: auto;
+}
+.surahCard .modal {
+  padding: 20px;
+  display: block;
+}
+.surahCard .surahCrest {
+  color: #fff7e4;
+  background: linear-gradient(130deg, #123f39, #1f574a);
+  border-radius: 30px 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0 18px;
+  padding: 22px 8px;
+  display: flex;
+  box-shadow:
+    inset 0 0 0 5px #17473f,
+    inset 0 0 0 6px #cea665;
+}
+.surahCrest .icon {
+  color: #f7d693;
+}
+.surahCrest h3 {
+  margin: 0 0 9px;
+  font:
+    32px/1.8 Amiri Quran,
+    serif;
+}
+.surahCard dl {
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding-bottom: 16px;
+  display: grid;
+}
+.surahCard dl div + div {
+  border-inline-start: 1px solid var(--line);
+}
+.surahCard dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.surahCard dd {
+  color: var(--accent);
+  margin: 5px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.surahCard h4 {
+  color: var(--accent);
+  margin: 16px 0 4px;
+}
+.surahCard p {
+  margin: 0 0 20px;
+  line-height: 2;
+}
+.surahActions {
+  flex-wrap: wrap;
+  gap: 10px;
+  display: flex;
+}
+.surahActions button {
+  white-space: nowrap;
+  flex: auto;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  display: flex;
+}
+.pageStage .folio .gilding {
+  border: 1px solid color-mix(in srgb, var(--gold) 48%, transparent);
+  box-shadow:
+    inset 0 0 0 0.4cqw var(--leaf),
+    inset 0 0 0 0.56cqw color-mix(in srgb, var(--gold) 28%, transparent);
+  border-radius: 0.7cqw;
+  margin: 0 1.85cqw;
+  padding: 1cqw 3.15cqw;
+}
+.pageStage .folioHead,
+.pageStage .folioFoot {
+  padding-inline: 3.7cqw;
+}
+.bookFooter .clipButton,
+.restSkip,
+.voiceFilter button,
+.listenApply button,
+.listenBlock h3,
+.listenChips button,
+.verseStepper,
+.verseStepper button,
+.readerFace,
+.voiceFilter label,
+.readerItem,
+.heartVoice {
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  display: flex;
+}
+.bookFooter .clipButton {
+  white-space: nowrap;
+  min-height: 34px;
+}
+.bookFooter .clipButton bdi {
+  font-size: 12px;
+}
+.restSkip,
+.heartVoice,
+.verseStepper button {
+  color: var(--accent);
+  background: 0 0;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+}
+.restSkip {
+  background: var(--tint);
+  width: 32px;
+  height: 32px;
+}
+.bookFooter .listenRow {
+  gap: 9px;
+  min-height: 38px;
+}
+@media (width<=365px) {
+  .bookFooter .listenRow {
+    gap: 2px;
+  }
+  .bookFooter .voiceChoice {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .bookFooter .clipButton {
+    gap: 3px;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  .bookFooter .clipButton bdi {
+    display: none;
+  }
+}
+.readerFace {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 50%;
+}
+.voiceFilter {
+  gap: 8px;
+  padding: 12px 14px 5px;
+  display: flex;
+}
+.voiceFilter label {
+  min-width: 0;
+  color: var(--sub);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  flex: 1;
+  padding-inline: 10px;
+}
+.voiceFilter label:focus-within {
+  border-color: var(--accent);
+}
+.voiceFilter label input {
+  color: var(--text);
+  font: inherit;
+  background: 0 0;
+  border: none;
+  outline: none;
+  min-width: 0;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.voiceFilter button {
+  border: 1px solid var(--line);
+  color: var(--accent);
+  background: 0 0;
+  border-radius: 13px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+.voiceFilter button[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.voiceRows .voiceOption {
+  flex: 1;
+  grid-template-columns: 44px 1fr 22px;
+  gap: 10px;
+  min-width: 0;
+}
+.voiceRows p {
+  text-align: center;
+  color: var(--sub);
+  padding: 32px 12px;
+}
+.heartVoice {
+  width: 44px;
+  height: 44px;
+  color: var(--sub);
+}
+.heartVoice:hover,
+.heartVoice[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+dialog.listeningPanel {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  width: min(96%, 520px);
+  max-height: 93dvh;
+  overflow: hidden;
+}
+.listeningPanel .modal {
+  flex-direction: column;
+  gap: 0;
+  max-height: 92dvh;
+  padding: 0;
+  display: flex;
+}
+.listeningPanel .modal > .row {
+  border-bottom: 1px solid var(--line);
+  padding: 11px 19px;
+}
+.listeningPanel h2 {
+  font-size: 19px;
+}
+.listenBody {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0 19px;
+  overflow: auto;
+}
+.listenBlock {
+  padding: 14px 0 16px;
+}
+.listenBlock + .listenBlock {
+  border-top: 1px solid var(--line);
+}
+.listenBlock h3 {
+  color: var(--text);
+  justify-content: start;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.listenBlock h3 svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+.listenBlock small {
+  color: var(--sub);
+  margin-top: 3px;
+  font-size: 12px;
+  display: block;
+}
+.listenBlock [role="alert"] {
+  color: var(--gold);
+  font-weight: 600;
+}
+.listenChips {
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+  display: flex;
+}
+.listenChips button {
+  background: var(--paper);
+  min-height: 41px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  border-radius: 12px;
+  flex: 1 0 18%;
+  gap: 3px;
+  padding: 6px 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.rateChoice button {
+  flex-basis: 22%;
+}
+.delayChoice button {
+  flex-basis: 30%;
+  font-size: 13px;
+}
+.listenChips button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--strong);
+  border-color: var(--strong);
+  font-weight: 700;
+}
+.listenChips button:hover,
+.verseStepper button:not(:disabled):hover {
+  border-color: var(--accent);
+}
+.listenBlock .passageEnds {
+  gap: 9px;
+  margin: 7px 0 11px;
+}
+.listenBlock .passageEnds fieldset {
+  border-radius: 14px;
+  gap: 8px;
+  padding: 7px 9px 10px;
+}
+.listenBlock .passageEnds select {
+  background: var(--card);
+  min-height: 38px;
+  padding: 4px;
+  font-size: 14px;
+}
+.verseStepper {
+  gap: 3px;
+}
+.verseStepper button {
+  background: var(--tint);
+  border-radius: 10px;
+  flex: none;
+  width: 32px;
+  height: 34px;
+}
+.verseStepper button svg {
+  width: 17px;
+}
+.verseStepper select {
+  text-align: center;
+  min-width: 0;
+}
+.listenBlock .quickEnds {
+  gap: 4px;
+}
+.listenBlock .quickEnds button {
+  min-height: 34px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.listenApply {
+  padding: 12px 17px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--card);
+  gap: 10px;
+  display: flex;
+}
+.listenApply button {
+  border-radius: 14px;
+  min-height: 44px;
+  font-size: 15px;
+}
+.listenApply .primary {
+  background: var(--strong);
+  color: #fff;
+  flex: 2;
+}
+.listenApply .outline {
+  flex: 1;
+}
+@media (width<=540px) {
+  dialog.listeningPanel,
+  dialog.voiceList {
+    border-radius: 24px 24px 0 0;
+    width: 100%;
+    max-width: 100%;
+    margin: auto auto 0;
+  }
+  .listenBody {
+    padding-inline: 15px;
+  }
+}
+@media (width<=365px) {
+  .listenBody {
+    padding-inline: 10px;
+  }
+  .listenChips {
+    gap: 5px;
+  }
+  .listenBlock .passageEnds fieldset {
+    padding-inline: 5px;
+  }
+  .verseStepper button {
+    width: 28px;
+  }
+  .listenBlock .quickEnds button {
+    padding-inline: 5px;
+  }
+  .voiceRows strong {
+    font-size: 14px;
+  }
+  .voiceRows .voiceOption {
+    gap: 7px;
+    padding-inline: 6px;
+  }
+}
+.restSkip.countdown {
+  border-radius: 12px;
+  gap: 3px;
+  width: auto;
+  min-width: 46px;
+  padding: 0 6px;
+  font-size: 13px;
+}
+@media (width<=410px) {
+  .listenRow:has(.restSkip) {
+    gap: 2px;
+  }
+  .listenRow:has(.restSkip) .clipButton bdi {
+    display: none;
+  }
+}
